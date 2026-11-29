@@ -1,4 +1,4 @@
-// gallery.js — Organized gallery catalog, filtering, search, and lightbox navigation
+// gallery.js — Organized gallery catalog grouped by Category & Series, search, and lightbox navigation
 
 document.addEventListener('DOMContentLoaded', () => {
   const CHARACTER_SERIES = [
@@ -31,25 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const GALLERY_ITEMS = [];
 
-  // Build Characters (81 items)
-  CHARACTER_SERIES.forEach((group) => {
-    const files = group.files
-      ? group.files
-      : Array.from({ length: group.count }, (_, idx) => `${group.prefix}-${idx + 1}.${group.ext}`);
-
-    files.forEach((file, idx) => {
-      GALLERY_ITEMS.push({
-        id: `char-${group.series.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx + 1}`,
-        category: 'characters',
-        series: group.series,
-        title: `${group.series} — 0${idx + 1}`,
-        type: 'image',
-        src: `gallery/Characters/${encodeURIComponent(file)}`
-      });
-    });
-  });
-
-  // Build Oh Butterfly Movie Stills (4 items)
+  // 1. Oh Butterfly Movie Stills (4 items)
   const MOVIE_FILES = [
     'They say your first film is one you never forget. 🦋Working on OH BUTTERFLY was a masterclass.webp',
     'They say your first film is one you never forget. 🦋Working on OH BUTTERFLY was a masterclass 1.webp',
@@ -68,7 +50,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Build Motion Reels (9 items)
+  // 2. Characters & 3D Assets (81 items, in exact series order)
+  CHARACTER_SERIES.forEach((group) => {
+    const files = group.files
+      ? group.files
+      : Array.from({ length: group.count }, (_, idx) => `${group.prefix}-${idx + 1}.${group.ext}`);
+
+    files.forEach((file, idx) => {
+      GALLERY_ITEMS.push({
+        id: `char-${group.series.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${idx + 1}`,
+        category: 'characters',
+        series: group.series,
+        title: `${group.series} — 0${idx + 1}`,
+        type: 'image',
+        src: `gallery/Characters/${encodeURIComponent(file)}`
+      });
+    });
+  });
+
+  // 3. Motion Reels (9 items)
   for (let i = 1; i <= 9; i++) {
     GALLERY_ITEMS.push({
       id: `reel-${i}`,
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // DOM Elements
-  const grid = document.getElementById('gallery-grid');
+  const archiveContainer = document.getElementById('gallery-grid');
   const emptyState = document.getElementById('gallery-empty');
   const countLabel = document.getElementById('gallery-count');
   const categoryButtons = document.querySelectorAll('#category-filters .filter-btn');
@@ -114,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
     searchClear.hidden = false;
   }
 
-  // Sync initial category button active state
   categoryButtons.forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.category === activeCategory);
   });
@@ -132,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `filter-btn${activeSeries === name ? ' active' : ''}`;
-      btn.textContent = name === 'all' ? 'All Series' : name;
+      btn.textContent = name === 'all' ? 'All Series (25)' : name;
       btn.addEventListener('click', () => {
         activeSeries = name;
         renderSeriesChips();
@@ -148,8 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchesCat = activeCategory === 'all' || item.category === activeCategory;
       const matchesSeries =
         activeSeries === 'all' ||
-        item.category !== 'characters' ||
-        item.series === activeSeries;
+        (item.category === 'characters' && item.series === activeSeries);
       const matchesQuery =
         !q ||
         item.title.toLowerCase().includes(q) ||
@@ -160,9 +158,193 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function shuffleArray(items) {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  let cardObserver = null;
+  function observeGalleryCards() {
+    if (cardObserver) cardObserver.disconnect();
+    const cards = archiveContainer.querySelectorAll('.gallery-card.card-reveal');
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach((c) => c.classList.add('is-visible'));
+      return;
+    }
+
+    cardObserver = new IntersectionObserver(
+      (entries) => {
+        let batchDelay = 0;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.transitionDelay = `${batchDelay}ms`;
+            entry.target.classList.add('is-visible');
+            batchDelay = Math.min(batchDelay + 45, 360);
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+    );
+
+    cards.forEach((c) => cardObserver.observe(c));
+  }
+
+  function createGalleryCard(item, globalIndex) {
+    const card = document.createElement('article');
+    card.className = 'gallery-card card-reveal';
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', `Open ${item.title}`);
+
+    const thumb = document.createElement('div');
+    thumb.className = `gallery-card-thumb${item.type === 'video' ? ' reel-thumb' : ''}`;
+
+    const hoverPill = document.createElement('span');
+    hoverPill.className = 'gallery-card-hover-pill';
+    hoverPill.textContent = item.type === 'video' ? 'Play Reel ▶' : 'View ↗';
+    thumb.appendChild(hoverPill);
+
+    if (item.type === 'video') {
+      const video = document.createElement('video');
+      video.src = item.src;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+
+      card.addEventListener('mouseenter', () => {
+        video.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        video.pause();
+      });
+      thumb.appendChild(video);
+    } else {
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title;
+      img.loading = 'lazy';
+      thumb.appendChild(img);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'gallery-card-meta';
+
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'eyebrow';
+    titleSpan.textContent = item.title;
+
+    const dot = document.createElement('span');
+    dot.className = `gallery-card-badge${item.type === 'video' ? ' green' : ''}`;
+    dot.title = item.type === 'video' ? 'Motion Reel' : item.series;
+
+    meta.appendChild(titleSpan);
+    meta.appendChild(dot);
+
+    card.appendChild(thumb);
+    card.appendChild(meta);
+
+    const openThis = () => openGalleryLightbox(globalIndex);
+    card.addEventListener('click', openThis);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openThis();
+      }
+    });
+
+    return card;
+  }
+
+  function renderCategorySection(eyebrowText, headingText, items, groupBySeries) {
+    const section = document.createElement('section');
+    section.className = 'gallery-category-section';
+
+    const header = document.createElement('div');
+    header.className = 'gallery-section-header';
+
+    const left = document.createElement('div');
+    const eyebrow = document.createElement('span');
+    eyebrow.className = 'eyebrow';
+    eyebrow.textContent = eyebrowText;
+    const h2 = document.createElement('h2');
+    h2.className = 'section-heading';
+    h2.textContent = headingText;
+    left.appendChild(eyebrow);
+    left.appendChild(h2);
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'eyebrow';
+    countSpan.textContent = `${items.length} ${items.length === 1 ? 'Work' : 'Works'}`;
+
+    header.appendChild(left);
+    header.appendChild(countSpan);
+    section.appendChild(header);
+
+    if (groupBySeries) {
+      // Group characters cleanly by their named series in exact order
+      const seriesMap = new Map();
+      items.forEach((item) => {
+        if (!seriesMap.has(item.series)) {
+          seriesMap.set(item.series, []);
+        }
+        seriesMap.get(item.series).push(item);
+      });
+
+      seriesMap.forEach((seriesItems, seriesName) => {
+        const groupEl = document.createElement('div');
+        groupEl.className = 'gallery-series-group';
+
+        const seriesHeader = document.createElement('div');
+        seriesHeader.className = 'series-header';
+
+        const title = document.createElement('h3');
+        title.className = 'series-title';
+        title.textContent = seriesName;
+
+        const rule = document.createElement('span');
+        rule.className = 'series-rule';
+
+        const sCount = document.createElement('span');
+        sCount.className = 'series-count';
+        sCount.textContent = `${seriesItems.length} ${seriesItems.length === 1 ? 'Render' : 'Renders'}`;
+
+        seriesHeader.appendChild(title);
+        seriesHeader.appendChild(rule);
+        seriesHeader.appendChild(sCount);
+
+        const grid = document.createElement('div');
+        grid.className = 'gallery-structured-grid';
+        seriesItems.forEach((item) => {
+          const globalIndex = filteredItems.indexOf(item);
+          grid.appendChild(createGalleryCard(item, globalIndex));
+        });
+
+        groupEl.appendChild(seriesHeader);
+        groupEl.appendChild(grid);
+        section.appendChild(groupEl);
+      });
+    } else {
+      const grid = document.createElement('div');
+      grid.className = 'gallery-structured-grid';
+      items.forEach((item) => {
+        const globalIndex = filteredItems.indexOf(item);
+        grid.appendChild(createGalleryCard(item, globalIndex));
+      });
+      section.appendChild(grid);
+    }
+
+    return section;
+  }
+
   function renderGrid() {
     filteredItems = getFilteredItems();
-    grid.innerHTML = '';
+    archiveContainer.innerHTML = '';
 
     countLabel.textContent = `Showing ${filteredItems.length} of ${GALLERY_ITEMS.length} works`;
 
@@ -172,66 +354,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     emptyState.hidden = true;
 
-    filteredItems.forEach((item, index) => {
-      const wrapper = document.createElement('article');
-      wrapper.className = 'gallery-item';
-
-      const card = document.createElement('div');
-      card.className = 'gallery-card';
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `Open ${item.title}`);
-
-      if (item.type === 'video') {
-        const video = document.createElement('video');
-        video.src = item.src;
-        video.muted = true;
-        video.loop = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-
-        card.addEventListener('mouseenter', () => {
-          video.play().catch(() => {});
-        });
-        card.addEventListener('mouseleave', () => {
-          video.pause();
-        });
-        card.appendChild(video);
-      } else {
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = item.title;
-        img.loading = 'lazy';
-        card.appendChild(img);
-      }
-
-      const meta = document.createElement('div');
-      meta.className = 'gallery-card-meta';
-
-      const titleSpan = document.createElement('span');
-      titleSpan.className = 'eyebrow';
-      titleSpan.textContent = item.title;
-
-      const dot = document.createElement('span');
-      dot.className = `gallery-card-badge${item.type === 'video' ? ' green' : ''}`;
-      dot.title = item.type === 'video' ? 'Motion Reel' : item.series;
-
-      meta.appendChild(titleSpan);
-      meta.appendChild(dot);
-      card.appendChild(meta);
-
-      const openThis = () => openGalleryLightbox(index);
-      card.addEventListener('click', openThis);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openThis();
-        }
+    // When "All" filter is active (without a specific series filter), show a randomized uniform grid
+    if (activeCategory === 'all' && activeSeries === 'all') {
+      filteredItems = shuffleArray(filteredItems);
+      const grid = document.createElement('div');
+      grid.className = 'gallery-structured-grid';
+      filteredItems.forEach((item, index) => {
+        grid.appendChild(createGalleryCard(item, index));
       });
+      archiveContainer.appendChild(grid);
+      observeGalleryCards();
+      return;
+    }
 
-      wrapper.appendChild(card);
-      grid.appendChild(wrapper);
-    });
+    const movieItems = filteredItems.filter((i) => i.category === 'movie');
+    const charItems = filteredItems.filter((i) => i.category === 'characters');
+    const reelItems = filteredItems.filter((i) => i.category === 'reels');
+
+    if (movieItems.length > 0) {
+      archiveContainer.appendChild(
+        renderCategorySection('Feature Film Production', 'Oh Butterfly! — Film Stills', movieItems, false)
+      );
+    }
+
+    if (charItems.length > 0) {
+      archiveContainer.appendChild(
+        renderCategorySection('25 Organized Series', '3D Characters & Assets', charItems, true)
+      );
+    }
+
+    if (reelItems.length > 0) {
+      archiveContainer.appendChild(
+        renderCategorySection('Animation & VFX', 'Motion Reels', reelItems, false)
+      );
+    }
+
+    observeGalleryCards();
   }
 
   function openGalleryLightbox(index) {

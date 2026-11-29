@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Balamurugan K — 3D Animator, VFX Artist &amp; AR Developer</title>
+  <title>Balamurugan Karmuhil · 3D Animator, VFX Artist &amp; AR Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -14,436 +14,608 @@
 </head>
 
 <body>
-  <!-- Minimal Top Bar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="ghost-link active">Home</a></li>
-          <li><a href="#work" class="ghost-link">Work</a></li>
-          <li><a href="gallery.html" class="ghost-link">Gallery</a></li>
-          <li><a href="#experience" class="ghost-link">Experience</a></li>
-          <li><a href="#education" class="ghost-link">Skills</a></li>
-          <li><a href="#contact" class="ghost-link">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <!-- 1. Fixed Top Navigation (58px, stacking level 10, 24px margins) -->
+  <header class="site-nav">
+    <button type="button" class="hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-    <div class="topbar-right">
-      <div class="avatar-status" title="Available for creative collaborations">
-        <img src="Profile-Image.jpeg" alt="Balamurugan K" class="avatar-img">
-        <span class="status-dot" aria-label="Available"></span>
-      </div>
-      <a href="#contact" class="btn-filled">Let's Talk</a>
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-slots" id="nav-slots">
+        <li class="nav-item">
+          <a href="#top" class="nav-link active" data-nav="top">Home</a>
+        </li>
+        <li class="nav-item">
+          <button type="button" class="nav-link" id="work-disclosure-btn" aria-expanded="false" aria-controls="work-disclosure-menu">
+            Work
+          </button>
+          <div class="work-disclosure" id="work-disclosure-menu" role="menu">
+            <a href="#work" role="menuitem">Film &amp; Animation</a>
+            <a href="#interactive-feature" role="menuitem">AR &amp; Interactive</a>
+            <a href="gallery.html" role="menuitem">Full Gallery (94)</a>
+            <a href="gallery.html?category=reels" role="menuitem">Motion Reels (9)</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#chapter-animation" class="nav-link" data-nav="chapter-animation">Animation</a>
+        </li>
+        <li class="nav-item">
+          <a href="#chapter-interactive" class="nav-link" data-nav="chapter-interactive">Interactive</a>
+        </li>
+        <li class="nav-item">
+          <a href="#editorial-intro" class="nav-link" data-nav="editorial-intro">About</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-utilities">
+      <button type="button" class="nav-link" id="nav-reel-btn">Reel</button>
+      <a href="#contact" class="btn-filled">Contact</a>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Split Layout -->
-    <section id="hero" class="hero-split">
-      <div>
-        <span class="eyebrow">Portfolio — Chennai / India</span>
-        <h1 class="hero-wordmark">Bala<br>murugan</h1>
-      </div>
+  <main id="top">
+    <!-- 2. White Masthead (Cols 1-4 Mark, Cols 9-11 Intro + Reel Action) -->
+    <section class="masthead">
+      <div class="editorial-grid">
+        <div class="masthead-mark-col">
+          <h1 class="sr-only">Balamurugan Karmuhil &mdash; 3D Generalist</h1>
+          <!-- Original 3D Generalist graphic mark (~417 x 150px silhouette) -->
+          <svg class="bala-mark" viewBox="0 0 417 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <text x="0" y="66" fill="currentColor" font-family="Swizzy, 'Schibsted Grotesk', Arial, sans-serif" font-weight="500" font-size="74" letter-spacing="-2">3D</text>
+            <text x="0" y="134" fill="currentColor" font-family="Swizzy, 'Schibsted Grotesk', Arial, sans-serif" font-weight="500" font-size="74" letter-spacing="-2">Generalist</text>
+          </svg>
+        </div>
 
-      <p class="hero-tagline">
-        <strong>3D Animator &amp; VFX Artist</strong><br>
-        AR Developer crafting cinematic worlds<br>
-        from feature films to real-time media.
-      </p>
+        <div class="masthead-intro-col">
+          <div class="intro-lines">
+            <span class="intro-line-mask"><span class="intro-line-inner">Balamurugan Karmuhil</span></span>
+            <span class="intro-line-mask">
+              <span class="intro-line-inner">
+                I work in
+                <span class="role-cycle-wrap" aria-live="polite">
+                  <span class="role-word is-active">Animation.</span>
+                  <span class="role-word is-entering">AR.</span>
+                  <span class="role-word is-entering">Games.</span>
+                </span>
+              </span>
+            </span>
+            <span class="intro-line-mask"><span class="intro-line-inner">From sketch to screen.</span></span>
+          </div>
+
+          <!-- Reel Action (183 x 68px, #141414, 52x52px #fecc33 preview at 8px inset) -->
+          <button type="button" class="reel-action" id="masthead-reel-btn" data-lightbox-video="gallery/Reels/Reels-1.mp4" data-lightbox-title="Balamurugan Karmuhil — 3D Animation &amp; VFX Reel">
+            <span class="reel-preview-tile">
+              <video src="gallery/Reels/Reels-1.mp4" autoplay muted loop playsinline></video>
+            </span>
+            <span class="reel-action-label">Watch<br>reel</span>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- Signature Pill Search Bar -->
-    <section class="search-band" aria-label="Search portfolio">
-      <form class="pill-search" id="home-search-form">
+    <!-- 3. Edge-to-Edge Search Board (height 700px, #f5f5f5, 32px 10%-ink grid) -->
+    <section class="board" id="search-board" aria-label="Interactive Still Board and Search">
+      <div class="board-stills-layer" id="board-stills-layer" aria-hidden="true"></div>
+
+      <div class="board-search-wrap" id="board-search-wrap">
+        <form class="search-pill" id="board-search-form" role="search">
+          <input
+            type="text"
+            id="board-search-input"
+            placeholder="CHARACTER ANIMATION"
+            aria-label="Search portfolio by title, tool, or discipline">
+          <button type="button" class="search-clear-btn" id="board-search-clear" hidden>Clear</button>
+          <button type="submit" class="search-submit-capsule">
+            <span>Search</span>
+            <span class="shortcut-hint">&#8984;/</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Compact Fixed Bottom Search Variant (432 x 72px, 24px above bottom) -->
+    <div class="floating-search" id="floating-search" aria-hidden="true">
+      <form class="search-pill" id="floating-search-form" role="search">
         <input
           type="text"
-          id="home-search-input"
-          placeholder="Search characters, film stills, or skills..."
-          aria-label="Search projects or gallery">
-        <button type="button" class="search-clear" id="home-search-clear" hidden>Clear</button>
-        <button type="submit" class="btn-filled">Search &#8984;/</button>
+          id="floating-search-input"
+          placeholder="SEARCH WORK OR GALLERY..."
+          aria-label="Floating portfolio search">
+        <button type="button" class="search-clear-btn" id="floating-search-clear" hidden>Clear</button>
+        <button type="submit" class="search-submit-capsule">Search</button>
       </form>
-    </section>
+    </div>
 
-    <!-- Scattered Polaroid Stage (Preview of Gallery) -->
-    <section aria-label="Gallery Preview">
-      <div class="scattered-stage" id="home-scattered-stage">
-        <div class="polaroid-card scatter-md" data-lightbox-src="gallery/Characters/miles-1.webp" data-lightbox-title="Miles Morales — 3D Character Study">
-          <img src="gallery/Characters/miles-1.webp" alt="Miles Morales 3D Character" loading="lazy">
+    <!-- 4. Credits / Tools Strip (180px padding, 58px gap, 34px continuous track) -->
+    <section class="credits-section" id="credits-section" aria-label="Production Pipeline Tools">
+      <p class="ui-label credits-caption">Production Pipeline &amp; Tools</p>
+      <div class="credits-viewport">
+        <div class="credits-track" id="credits-track">
+          <div class="credits-seq">
+            <span class="credit-mark">Blender 3D</span>
+            <span class="credit-mark">Unity AR</span>
+            <span class="credit-mark">8th Wall</span>
+            <span class="credit-mark">Godot</span>
+            <span class="credit-mark">After Effects</span>
+            <span class="credit-mark">Substance Painter</span>
+            <span class="credit-mark">Unreal Engine 5</span>
+            <span class="credit-mark">Figma</span>
+          </div>
+          <div class="credits-seq" aria-hidden="true">
+            <span class="credit-mark">Blender 3D</span>
+            <span class="credit-mark">Unity AR</span>
+            <span class="credit-mark">8th Wall</span>
+            <span class="credit-mark">Godot</span>
+            <span class="credit-mark">After Effects</span>
+            <span class="credit-mark">Substance Painter</span>
+            <span class="credit-mark">Unreal Engine 5</span>
+            <span class="credit-mark">Figma</span>
+          </div>
         </div>
-        <div class="polaroid-card scatter-sm offset-down-2" data-lightbox-src="gallery/Characters/batman-1.webp" data-lightbox-title="Batman — Stylized Sculpt">
-          <img src="gallery/Characters/batman-1.webp" alt="Batman 3D Sculpt" loading="lazy">
-        </div>
-        <div class="polaroid-card scatter-lg offset-down-1" data-lightbox-src="gallery/Movie/They say your first film is one you never forget. 🦋Working on OH BUTTERFLY was a masterclass 1.webp" data-lightbox-title="Oh Butterfly — Feature Film Still">
-          <img src="gallery/Movie/They%20say%20your%20first%20film%20is%20one%20you%20never%20forget.%20%F0%9F%A6%8BWorking%20on%20OH%20BUTTERFLY%20was%20a%20masterclass%201.webp" alt="Oh Butterfly Feature Film Still" loading="lazy">
-        </div>
-        <div class="polaroid-card scatter-sm offset-down-3" data-lightbox-src="gallery/Characters/Omniman-1.webp" data-lightbox-title="Omni-Man — Character Lookdev">
-          <img src="gallery/Characters/Omniman-1.webp" alt="Omni-Man 3D Model" loading="lazy">
-        </div>
-        <div class="polaroid-card scatter-md offset-down-2" data-lightbox-src="gallery/Characters/warrior-1.jpg" data-lightbox-title="Warrior — Armor &amp; Lighting Study">
-          <img src="gallery/Characters/warrior-1.jpg" alt="Warrior 3D Render" loading="lazy">
-        </div>
-      </div>
-
-      <div class="stage-footer-bar">
-        <span class="eyebrow">94 Curated Characters, Film Stills &amp; Motion Reels</span>
-        <a href="gallery.html" class="text-action-link">Open Full Gallery &rarr;</a>
-      </div>
-    </section>
-
-    <!-- Monochrome Tool & Pipeline Strip -->
-    <section class="section-block logo-strip-section" aria-label="Production Pipeline Tools">
-      <p class="eyebrow eyebrow-center">Crafted Across Industry-Standard 3D &amp; Real-Time Pipelines</p>
-      <div class="logo-strip">
-        <span class="logo-strip-item">Blender 3D</span>
-        <span class="logo-strip-item">Substance Painter</span>
-        <span class="logo-strip-item">After Effects</span>
-        <span class="logo-strip-item">Unity AR</span>
-        <span class="logo-strip-item">Unreal Engine 5</span>
-        <span class="logo-strip-item">Figma</span>
       </div>
     </section>
 
-    <!-- Selected Works -->
-    <section id="work" class="section-block">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">Film, Commercial &amp; Interactive</span>
-          <h2 class="section-heading">Selected <span class="highlight-mark">Works</span></h2>
+    <!-- 5. Editorial Introduction -->
+    <section class="editorial-intro" id="editorial-intro">
+      <div class="editorial-grid">
+        <div class="editorial-intro-head">
+          <span class="ui-label">Practice &amp; Pipeline</span>
+          <h2 class="editorial-statement">
+            End-to-end 3D animation, VFX compositing and spatial AR built from first blockout to final render.
+          </h2>
         </div>
-        <a href="gallery.html" class="text-action-link">View All 94 Gallery Pieces &rarr;</a>
+
+        <figure class="process-triptych">
+          <div class="process-frame">
+            <img src="gallery/Characters/floorplan-1.webp" alt="Spatial blockout and architectural layout" loading="lazy">
+            <figcaption class="ui-label">01 / Spatial Blockout</figcaption>
+          </div>
+          <div class="process-frame">
+            <img src="gallery/Characters/warrior-1.jpg" alt="Character sculpting and look development" loading="lazy">
+            <figcaption class="ui-label">02 / Lookdev &amp; Lighting</figcaption>
+          </div>
+          <div class="process-frame">
+            <img src="Oh-ButterFly-poster.png" alt="Oh Butterfly feature film final render" loading="lazy">
+            <figcaption class="ui-label">03 / Final Feature Frame</figcaption>
+          </div>
+        </figure>
       </div>
+    </section>
 
-      <div class="works-grid" id="works-grid">
-        <!-- Feature Film -->
-        <article class="work-card span-7" data-search="oh butterfly feature film 3d pipeline lighting rendering">
-          <div class="work-card-media">
-            <img src="Oh-ButterFly-poster.png" alt="OH BUTTERFLY Feature Film Poster" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">01 / Feature Film</span>
-            <h3 class="work-card-title">OH BUTTERFLY! (Feature Film)</h3>
-            <p class="work-card-desc">
-              Spearheaded the entire 3D production pipeline for this ambitious feature film. From initial
-              pre-visualization to final rendering, I established robust workflows covering asset creation,
-              texturing, lighting, and seamless integration of 3D elements into live-action plates.
-            </p>
-            <div class="work-card-actions">
-              <a href="https://youtu.be/r-2tGNQQ5jc" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
-              <a href="gallery.html?category=movie" class="text-action-link">View Film Stills</a>
+    <!-- 6. Two-Panel Horizontal Scroll Showcase -->
+    <section class="showcase-outer" id="showcase" aria-label="Selected Work Showcase">
+      <div class="showcase-sticky">
+        <div class="showcase-track" id="showcase-track">
+          <!-- Panel 1 -->
+          <div class="showcase-panel">
+            <div class="showcase-p1-content">
+              <span class="ui-label">Selected Work &mdash; 94 Archive Stills</span>
+              <h2 class="chapter-title" style="margin-top: 16px;">Crafted<br>In Motion</h2>
+              <p class="showcase-copy">
+                Feature-film 3D pipelines, award-winning animated shorts, medical clinical visualizations, and Unity AR experiences.
+              </p>
+              <a href="gallery.html" class="btn-filled">Explore Full Gallery &rarr;</a>
+            </div>
+
+            <div class="floating-shapes" aria-hidden="true">
+              <div class="geo-shape geo-circle" data-speed="0.18">3D Animation</div>
+              <div class="geo-shape geo-hex" data-speed="-0.14">VFX</div>
+              <div class="geo-shape geo-rect" data-speed="0.22">Lookdev</div>
+              <div class="geo-shape geo-pill" data-speed="-0.2">AR Landmarks</div>
+              <div class="geo-shape geo-tri" data-speed="0.12">Unity</div>
             </div>
           </div>
-        </article>
 
-        <!-- Lyrical Video -->
-        <article class="work-card span-5" data-search="oh butterfly lyrical video 3d animator environment">
-          <div class="work-card-media">
-            <img src="Lyrical-video-image.jpg" alt="OH BUTTERFLY Lyrical Video" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">02 / Music &amp; Motion</span>
-            <h3 class="work-card-title">OH BUTTERFLY! (Lyrical Video)</h3>
-            <p class="work-card-desc">
-              Crafted a full 3D lyrical video for the movie song. Served as lead 3D Animator and Environment
-              Artist, designing immersive cinematic spaces and fluid animations paced to the music.
-            </p>
-            <div class="work-card-actions">
-              <a href="https://youtu.be/zEFbnuPOkKM" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
+          <!-- Panel 2 -->
+          <div class="showcase-panel">
+            <div class="showcase-p2-text">
+              <span class="ui-label">Production Credits</span>
+              <h2 class="chapter-title" style="font-size: clamp(36px, 4.8vw, 68px); margin-top: 16px;">
+                Feature Films<br>Shorts &amp;<br>Real-Time AR
+              </h2>
+              <p class="showcase-copy">
+                From pre-visualization and character rigging in Blender to final live-action plate integration and mobile AR deployment.
+              </p>
+              <a href="#work" class="text-action-link">Jump to Projects &darr;</a>
+            </div>
+
+            <div class="showcase-p2-media">
+              <img src="Oh-ButterFly-poster.png" alt="Oh Butterfly Feature Film" loading="lazy">
+              <img src="award.jpeg" alt="Midwest Slam Fest Award" loading="lazy">
+              <img src="digital-india.png" alt="Digital India 3D Campaign" loading="lazy">
+              <img src="Lyrical-video-image.jpg" alt="Oh Butterfly Lyrical Video" loading="lazy">
             </div>
           </div>
-        </article>
+        </div>
+      </div>
+    </section>
 
-        <!-- Short Films -->
-        <article class="work-card span-5" data-search="award winning short films midwest slam fest">
-          <div class="work-card-media">
-            <img src="award.jpeg" alt="Midwest Slam Fest Award" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">03 / Recognition</span>
-            <h3 class="work-card-title">Award-Winning Short Films</h3>
-            <p class="work-card-desc">
-              Animated a portfolio of 5 distinct short films. Honored at the
-              <span class="highlight-mark">Midwest Slam Fest</span> with
-              <strong>Best Animated Short Film</strong> and <strong>Best Animated Super Short</strong> awards.
-            </p>
-          </div>
-        </article>
+    <!-- 7. First Chapter Divider (Green + Circle Left, Ink + White Type Right) -->
+    <section class="chapter-divider" id="chapter-animation">
+      <div class="chapter-graphic-half is-green">
+        <div class="chapter-circle" aria-hidden="true"></div>
+      </div>
+      <div class="chapter-text-half">
+        <div class="chapter-text-inner">
+          <span class="ui-label">01 / Animation</span>
+          <h2 class="chapter-title">From Blocking<br>To Final<br>Frame</h2>
+          <p class="chapter-sub">
+            Feature-film 3D pipelines, lyrical music videos, award-winning short films, and high-precision medical animation.
+          </p>
+        </div>
+      </div>
+    </section>
 
-        <!-- Digital India -->
-        <article class="work-card span-7" data-search="digital india promotion 3d motion graphics">
-          <div class="work-card-media">
-            <img src="digital-india.png" alt="Digital India 3D Promotion" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">04 / Campaign</span>
-            <h3 class="work-card-title">"DIGITAL INDIA" Promotion</h3>
-            <p class="work-card-desc">
-              Created dynamic 3D promotional material supporting the national Digital India initiative,
-              focusing on clear visual communication and high-impact motion design.
-            </p>
-            <div class="work-card-actions">
-              <a href="https://youtube.com/shorts/WaxdoIiIRV4?si=bvOqs5cVWz5d9OC7" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Short</a>
+    <!-- 8. First Project Feature (Selected Works) -->
+    <section class="feature-section" id="work">
+      <div class="editorial-grid">
+        <div class="feature-head">
+          <span class="ui-label">Film, Motion &amp; Recognition</span>
+          <h2>Selected Animation &amp; VFX Works</h2>
+          <p>
+            Use the search bar above to filter projects by title, tool, or discipline, or open any still or sequence in full view.
+          </p>
+        </div>
+
+        <div class="works-grid" id="works-grid">
+          <!-- Feature Film -->
+          <article class="work-card span-7" data-search="oh butterfly feature film 3d pipeline blender lighting rendering animation">
+            <div class="work-card-media">
+              <img src="Oh-ButterFly-poster.png" alt="OH BUTTERFLY Feature Film Poster" loading="lazy">
             </div>
-          </div>
-        </article>
-
-        <!-- YouTube Intros -->
-        <article class="work-card span-6" data-search="youtube intros motion graphics nothing to official">
-          <div class="work-card-media">
-            <img src="Utube-video-intro.png" alt="YouTube 3D Intros" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">05 / Motion Graphics</span>
-            <h3 class="work-card-title">YouTube Intros — Nothing to Official</h3>
-            <p class="work-card-desc">
-              Produced high-energy 3D motion graphics and cinematic channel intros built from scratch,
-              capturing brand identity through custom modeling and animation.
-            </p>
-            <div class="work-card-actions">
-              <a href="https://youtu.be/5uz6K-7hzzE" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Medical 3D Skin Biopsy -->
-        <article class="work-card span-6" data-search="medical 3d skin biopsy clinical education animation">
-          <div class="work-card-media">
-            <img src="medical.jpeg" alt="Medical 3D Skin Biopsy Visualization" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">06 / Medical Visualization</span>
-            <h3 class="work-card-title">Medical 3D Skin Biopsy Video</h3>
-            <p class="work-card-desc">
-              Developed anatomically accurate 3D medical visualizations and high-fidelity renders for a skin
-              biopsy procedure to aid in clinical education and surgical training.
-            </p>
-            <div class="medical-reels-row">
-              <div class="medical-reel-thumb" data-lightbox-video="Medical_video_1.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 01">
-                <video src="Medical_video_1.mp4" muted playsinline preload="metadata"></video>
-              </div>
-              <div class="medical-reel-thumb" data-lightbox-video="Medical_video_2.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 02">
-                <video src="Medical_video_2.mp4" muted playsinline preload="metadata"></video>
-              </div>
-              <div class="medical-reel-thumb" data-lightbox-video="Medical_video_3.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 03">
-                <video src="Medical_video_3.mp4" muted playsinline preload="metadata"></video>
+            <div class="work-card-body">
+              <span class="ui-label">01 / Feature Film</span>
+              <h3 class="work-card-title">OH BUTTERFLY! (Feature Film)</h3>
+              <p class="work-card-desc">
+                Spearheaded the entire 3D production pipeline from pre-visualization to final rendering—managing asset creation, texturing, lighting, and seamless integration into live-action plates.
+              </p>
+              <div class="work-card-actions">
+                <a href="https://youtu.be/r-2tGNQQ5jc" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
+                <a href="gallery.html?category=movie" class="text-action-link">View Film Stills</a>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Fabiware 3D Bunny -->
-        <article class="work-card span-4" data-search="fabiware 3d bunny mascot character design topology">
-          <div class="work-card-media">
-            <img src="gallery/Characters/rabbitbot-1.webp" alt="3D Character Mascot Design" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">07 / Character Design</span>
-            <h3 class="work-card-title">Fabiware 3D Bunny</h3>
-            <p class="work-card-desc">
-              Designed, modeled, and animated an expressive 3D brand mascot for Fabiware with clean
-              deformation topology.
-            </p>
-          </div>
-        </article>
+          <!-- Lyrical Video -->
+          <article class="work-card span-5" data-search="oh butterfly lyrical video 3d animator environment animation">
+            <div class="work-card-media">
+              <img src="Lyrical-video-image.jpg" alt="OH BUTTERFLY Lyrical Video" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">02 / Music &amp; Motion</span>
+              <h3 class="work-card-title">OH BUTTERFLY! (Lyrical Video)</h3>
+              <p class="work-card-desc">
+                Lead 3D Animator and Environment Artist crafting immersive cinematic spaces and fluid animations paced to the soundtrack.
+              </p>
+              <div class="work-card-actions">
+                <a href="https://youtu.be/zEFbnuPOkKM" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
+              </div>
+            </div>
+          </article>
 
-        <!-- AR Landmark Explorer -->
-        <article class="work-card span-4" data-search="ar landmark explorer unity augmented reality taj mahal pisa">
-          <div class="work-card-media">
-            <img src="gallery/Characters/building-1.webp" alt="AR Landmark Architecture 3D" loading="lazy">
-          </div>
-          <div class="work-card-body">
-            <span class="eyebrow">08 / Augmented Reality</span>
-            <h3 class="work-card-title">AR Landmark Explorer</h3>
-            <p class="work-card-desc">
-              Unity-based AR application placing life-sized 3D models of the Taj Mahal and Leaning Tower
-              of Pisa into physical space.
-            </p>
-          </div>
-        </article>
+          <!-- Short Films + 3 Award Images -->
+          <article class="work-card span-5" data-search="award winning short films midwest slam fest animation">
+            <div class="work-card-media">
+              <img src="award.jpeg" alt="Midwest Slam Fest Award" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">03 / Recognition</span>
+              <h3 class="work-card-title">Award-Winning Short Films</h3>
+              <p class="work-card-desc">
+                Animated 5 short films. Honored at <span class="highlight-mark">Midwest Slam Fest</span> with <strong>Best Animated Short Film</strong> and <strong>Best Animated Super Short</strong>.
+              </p>
+              <div class="media-strip-3">
+                <button type="button" class="media-thumb-btn" data-lightbox-src="award.jpeg" data-lightbox-title="Midwest Slam Fest — Award 01">
+                  <img src="award.jpeg" alt="Award 01" loading="lazy">
+                </button>
+                <button type="button" class="media-thumb-btn" data-lightbox-src="award-1.jpeg" data-lightbox-title="Midwest Slam Fest — Award 02">
+                  <img src="award-1.jpeg" alt="Award 02" loading="lazy">
+                </button>
+                <button type="button" class="media-thumb-btn" data-lightbox-src="award-2.jpeg" data-lightbox-title="Midwest Slam Fest — Award 03">
+                  <img src="award-2.jpeg" alt="Award 03" loading="lazy">
+                </button>
+              </div>
+            </div>
+          </article>
 
-        <!-- Image Recognition AR -->
-        <article class="work-card span-4" data-search="image recognition ar interactive print unity">
-          <div class="work-card-media">
-            <img src="gallery/Characters/creature-1.webp" alt="Image Recognition AR 3D Creature" loading="lazy">
+          <!-- Digital India -->
+          <article class="work-card span-7" data-search="digital india promotion 3d motion graphics vfx">
+            <div class="work-card-media">
+              <img src="digital-india.png" alt="Digital India 3D Promotion" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">04 / Campaign</span>
+              <h3 class="work-card-title">"DIGITAL INDIA" Promotion</h3>
+              <p class="work-card-desc">
+                Dynamic 3D promotional material supporting the national Digital India initiative, focused on clear communication and striking visuals.
+              </p>
+              <div class="work-card-actions">
+                <a href="https://youtube.com/shorts/WaxdoIiIRV4?si=bvOqs5cVWz5d9OC7" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Short</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- YouTube Intros -->
+          <article class="work-card span-6" data-search="youtube intros motion graphics nothing to official after effects blender">
+            <div class="work-card-media">
+              <img src="Utube-video-intro.png" alt="YouTube 3D Intros" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">05 / Motion Graphics</span>
+              <h3 class="work-card-title">YouTube Intros — Nothing to Official</h3>
+              <p class="work-card-desc">
+                High-energy 3D motion graphics and custom channel intros modeled and animated from scratch.
+              </p>
+              <div class="work-card-actions">
+                <a href="https://youtu.be/5uz6K-7hzzE" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Medical 3D Skin Biopsy -->
+          <article class="work-card span-6" data-search="medical 3d skin biopsy clinical education animation blender">
+            <div class="work-card-media">
+              <img src="medical.jpeg" alt="Medical 3D Skin Biopsy Visualization" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">06 / Medical Visualization</span>
+              <h3 class="work-card-title">Medical 3D Skin Biopsy Video</h3>
+              <p class="work-card-desc">
+                Anatomically accurate 3D visualizations and renders of a skin biopsy procedure for clinical education and training.
+              </p>
+              <div class="media-strip-3">
+                <button type="button" class="media-thumb-btn" data-lightbox-video="Medical_video_1.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 01">
+                  <video src="Medical_video_1.mp4" muted playsinline preload="metadata"></video>
+                </button>
+                <button type="button" class="media-thumb-btn" data-lightbox-video="Medical_video_2.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 02">
+                  <video src="Medical_video_2.mp4" muted playsinline preload="metadata"></video>
+                </button>
+                <button type="button" class="media-thumb-btn" data-lightbox-video="Medical_video_3.mp4" data-lightbox-title="Medical 3D Skin Biopsy — Sequence 03">
+                  <video src="Medical_video_3.mp4" muted playsinline preload="metadata"></video>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Fabiware 3D Bunny -->
+          <article class="work-card span-4" data-search="fabiware 3d bunny mascot character design topology blender">
+            <div class="work-card-media">
+              <img src="gallery/Characters/rabbitbot-1.webp" alt="3D Character Mascot Design" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">07 / Character Design</span>
+              <h3 class="work-card-title">Fabiware 3D Bunny</h3>
+              <p class="work-card-desc">
+                Whimsical 3D brand mascot designed, modeled, and animated with clean deformation topology.
+              </p>
+            </div>
+          </article>
+
+          <!-- AR Landmark Explorer -->
+          <article class="work-card span-4" data-search="ar landmark explorer unity augmented reality taj mahal pisa">
+            <div class="work-card-media">
+              <img src="gallery/Characters/building-1.webp" alt="AR Landmark Architecture 3D" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">08 / Augmented Reality</span>
+              <h3 class="work-card-title">AR Landmark Explorer</h3>
+              <p class="work-card-desc">
+                Unity AR app placing life-sized 3D models of the Taj Mahal and Leaning Tower of Pisa in physical space.
+              </p>
+            </div>
+          </article>
+
+          <!-- Image Recognition AR -->
+          <article class="work-card span-4" data-search="image recognition ar interactive print unity 8th wall webar">
+            <div class="work-card-media">
+              <img src="gallery/Characters/creature-1.webp" alt="Image Recognition AR 3D Creature" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">09 / Interactive AR</span>
+              <h3 class="work-card-title">Image Recognition AR</h3>
+              <p class="work-card-desc">
+                Interactive AR experiences built with Unity and 8th Wall, triggered by real-time image recognition to bridge print media and 3D.
+              </p>
+            </div>
+          </article>
+
+          <div class="empty-state" id="work-empty-state" hidden>
+            <p class="ui-label">No matching projects found</p>
+            <p style="margin-top: 12px;">Try searching for <strong>Butterfly</strong>, <strong>Medical</strong>, <strong>AR</strong>, or explore the full 94-piece gallery.</p>
+            <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button type="button" class="btn-filled" id="work-reset-btn">Clear Search</button>
+              <a href="gallery.html" class="text-action-link" style="align-self: center;">Search Full Gallery &rarr;</a>
+            </div>
           </div>
-          <div class="work-card-body">
-            <span class="eyebrow">09 / Interactive AR</span>
-            <h3 class="work-card-title">Image Recognition AR</h3>
-            <p class="work-card-desc">
-              Interactive AR experiences triggered by real-time image recognition, bridging printed media
-              with immersive 3D content.
-            </p>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section-block">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">Career Timeline</span>
-          <h2 class="section-heading">Professional Experience</h2>
+    <!-- 9. Second Chapter Divider (Reversed: Ink + White Type Left, Orange Grid Right) -->
+    <section class="chapter-divider" id="chapter-interactive">
+      <div class="chapter-text-half">
+        <div class="chapter-text-inner">
+          <span class="ui-label">02 / AR &amp; Games</span>
+          <h2 class="chapter-title">Spatial Worlds<br>&amp; Real-Time<br>Play</h2>
+          <p class="chapter-sub">
+            Augmented reality landmarks, image-recognition triggers, real-time game environments, and interactive engineering.
+          </p>
         </div>
       </div>
+      <div class="chapter-graphic-half is-orange" aria-hidden="true"></div>
+    </section>
 
-      <div class="split-two-col">
-        <article class="surface-card">
-          <div class="surface-card-header">
+    <!-- 10. Second Project Feature (AR Moments + Experience + Arsenal + Education) -->
+    <section class="feature-section" id="interactive-feature">
+      <div class="editorial-grid">
+        <div class="feature-head">
+          <span class="ui-label">AR Landmark Explorer &amp; Background</span>
+          <h2>Spatial Interaction &amp; Technical Arsenal</h2>
+          <p>
+            Three stages of real-time AR deployment alongside production experience, toolset, and engineering foundations.
+          </p>
+        </div>
+
+        <!-- Three Labeled Media Moments -->
+        <div class="moments-grid">
+          <article class="moment-card">
+            <img src="gallery/Characters/floorplan-1.webp" alt="Plane Detection Stage" loading="lazy">
+            <div class="moment-card-body">
+              <span class="ui-label">Moment 01 / Plane Detection</span>
+              <p>Surface tracking and spatial scale calibration for real-world environments.</p>
+            </div>
+          </article>
+
+          <article class="moment-card">
+            <img src="gallery/Characters/lowpolybuilding-1.webp" alt="Model Placement Stage" loading="lazy">
+            <div class="moment-card-body">
+              <span class="ui-label">Moment 02 / Model Placement</span>
+              <p>Optimized Unity 3D landmark meshes anchored cleanly to detected surfaces.</p>
+            </div>
+          </article>
+
+          <article class="moment-card">
+            <img src="gallery/Characters/building-2.webp" alt="Final AR View" loading="lazy">
+            <div class="moment-card-body">
+              <span class="ui-label">Moment 03 / Final View</span>
+              <p>Real-time lighting and interactive inspection at life-sized architectural scale.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Experience & Education -->
+        <div class="two-col-band" id="experience">
+          <article class="surface-card">
+            <span class="ui-label">Feb 2025 &ndash; Present</span>
             <h3>3D Animator &mdash; Celebration of Life</h3>
-            <span class="eyebrow">Feb 2025 &ndash; Present</span>
-          </div>
-          <p class="work-card-desc">
-            Delivering expressive character and environmental animations that drive visual storytelling.
-            Responsible for conceptualizing complex movement, optimizing animation pipelines, and
-            collaborating closely with directors to realize the creative vision on screen.
-          </p>
-        </article>
+            <p>
+              Delivering expressive character and environmental animations, optimizing animation pipelines, and collaborating with directors to realize the creative vision on screen.
+            </p>
+          </article>
 
-        <article class="surface-card mist">
-          <div class="surface-card-header">
+          <article class="surface-card">
+            <span class="ui-label">Oct 2024 &ndash; Jan 2025</span>
             <h3>3D Artist &mdash; Graphinxt</h3>
-            <span class="eyebrow">Oct 2024 &ndash; Jan 2025</span>
-          </div>
-          <p class="work-card-desc">
-            Worked across 3D animation, Visual Effects (VFX), and camera/object tracking. Contributed to
-            fast-paced production pipelines, adapting to technical challenges to deliver high-fidelity
-            visual assets on schedule.
-          </p>
-        </article>
-      </div>
-    </section>
+            <p>
+              Worked across 3D animation, VFX, and camera/object tracking, delivering high-fidelity visual assets across fast-paced production pipelines.
+            </p>
+          </article>
 
-    <!-- Technical Arsenal & Education -->
-    <section id="education" class="section-block">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">Tools &amp; Foundations</span>
-          <h2 class="section-heading">Technical <span class="highlight-mark">Arsenal</span></h2>
-        </div>
-      </div>
+          <article class="surface-card">
+            <span class="ui-label">Academic Foundation</span>
+            <h3>B.E. in ECE &mdash; Chettinad College</h3>
+            <p>
+              7.7 CGPA &bull; 12th: 88.7% &bull; 10th: 80.2%. Electronics and communication foundation informing hardware integration and AR sensor workflows.
+            </p>
+          </article>
 
-      <div class="skills-matrix">
-        <div class="skill-group">
-          <span class="eyebrow">3D &amp; VFX</span>
-          <div class="skill-tags">
-            <span class="mono-tag accent-green">Blender 3D</span>
-            <span class="mono-tag">Substance Painter</span>
-            <span class="mono-tag">After Effects</span>
-          </div>
+          <article class="surface-card">
+            <span class="ui-label">Certifications</span>
+            <h3>Specialized Training</h3>
+            <p>
+              <strong>EDUCBA Photoshop</strong> (texturing &amp; manipulation) &bull;
+              <strong>GUVI Mastering Figma</strong> (UI/UX prototyping) &bull;
+              <strong>Zoho Young Creator Program</strong> (software problem-solving).
+            </p>
+          </article>
         </div>
 
-        <div class="skill-group">
-          <span class="eyebrow">Game &amp; AR Engines</span>
-          <div class="skill-tags">
-            <span class="mono-tag accent-ember">Unity AR</span>
-            <span class="mono-tag">Unity Engine</span>
-            <span class="mono-tag">Unreal Engine 5</span>
+        <!-- Technical Arsenal -->
+        <div class="skills-matrix" id="skills">
+          <div class="skill-group">
+            <span class="ui-label">3D &amp; VFX</span>
+            <div class="skill-tags">
+              <span class="mono-tag is-green">Blender 3D</span>
+              <span class="mono-tag">Substance Painter</span>
+              <span class="mono-tag">After Effects</span>
+              <span class="mono-tag">AI Rotoscoping</span>
+              <span class="mono-tag">AI Object Removal</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="ui-label">Game &amp; AR</span>
+            <div class="skill-tags">
+              <span class="mono-tag is-orange">Unity AR</span>
+              <span class="mono-tag is-orange">8th Wall</span>
+              <span class="mono-tag">Unity Engine</span>
+              <span class="mono-tag">Unreal Engine 5</span>
+              <span class="mono-tag">Godot</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="ui-label">Design &amp; Video</span>
+            <div class="skill-tags">
+              <span class="mono-tag">Photoshop</span>
+              <span class="mono-tag">Illustrator</span>
+              <span class="mono-tag">Figma</span>
+              <span class="mono-tag">VSDC / InShot</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="ui-label">Code &amp; AI</span>
+            <div class="skill-tags">
+              <span class="mono-tag">Python</span>
+              <span class="mono-tag">C / C++</span>
+              <span class="mono-tag">Git / Git LFS</span>
+              <span class="mono-tag">Gemini / Claude</span>
+            </div>
           </div>
         </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">Design &amp; UI/UX</span>
-          <div class="skill-tags">
-            <span class="mono-tag">Photoshop</span>
-            <span class="mono-tag">Illustrator</span>
-            <span class="mono-tag">Figma</span>
-            <span class="mono-tag">Canva</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">Video Editing</span>
-          <div class="skill-tags">
-            <span class="mono-tag">VSDC Editor</span>
-            <span class="mono-tag">InShot</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">Coding</span>
-          <div class="skill-tags">
-            <span class="mono-tag">Python</span>
-            <span class="mono-tag">C / C++</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">Dev Tools</span>
-          <div class="skill-tags">
-            <span class="mono-tag">VS Code</span>
-            <span class="mono-tag">Git / Git LFS</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">AI Workflows</span>
-          <div class="skill-tags">
-            <span class="mono-tag">ChatGPT</span>
-            <span class="mono-tag">Claude</span>
-            <span class="mono-tag">Gemini</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <span class="eyebrow">Archive</span>
-          <div class="skill-tags">
-            <a href="gallery.html" class="text-action-link">Explore 94 Renders &rarr;</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Education & Certifications -->
-      <div class="split-two-col" style="margin-top: var(--spacing-32);">
-        <article class="surface-card">
-          <span class="eyebrow">Academic Background</span>
-          <h3 style="margin-top: var(--spacing-8);">Bachelor of Engineering in ECE</h3>
-          <p class="work-card-desc" style="margin-top: var(--spacing-8);">
-            <strong>Chettinad College of Engineering and Technology</strong> &mdash; 7.7 CGPA<br>
-            Built a strong foundation in electronics and communication, informing my technical approach to
-            software development, hardware integration, and AR sensor processing.
-          </p>
-          <p class="eyebrow" style="margin-top: var(--spacing-16);">
-            12th Grade: 88.7% &nbsp;|&nbsp; 10th Grade: 80.2%
-          </p>
-        </article>
-
-        <article class="surface-card">
-          <span class="eyebrow">Certifications</span>
-          <h3 style="margin-top: var(--spacing-8);">Specialized Training</h3>
-          <ul class="work-card-desc" style="margin-top: var(--spacing-8); padding-left: 18px; display: grid; gap: 8px;">
-            <li><strong>EDUCBA Photoshop:</strong> Advanced image manipulation and texturing.</li>
-            <li><strong>GUVI Mastering Figma:</strong> UI/UX design and interactive prototyping.</li>
-            <li><strong>Zoho Young Creator Program:</strong> Software development and problem-solving.</li>
-          </ul>
-        </article>
       </div>
     </section>
   </main>
 
-  <!-- Footer / Contact -->
-  <footer id="contact" class="site-footer">
-    <div class="footer-left">
-      <span class="eyebrow">Get In Touch</span>
-      <h2 class="section-heading">Let's Create <span class="highlight-mark">Together</span></h2>
-      <p class="work-card-desc" style="margin-top: var(--spacing-12);">
-        Open to discussing new 3D animation, VFX, and AR projects or creative collaborations.
-      </p>
-      <div class="footer-contacts">
-        <a href="tel:+919443342582" class="text-action-link">+91 9443342582</a>
-        <a href="mailto:balamurugan.in16@gmail.com" class="text-action-link">balamurugan.in16@gmail.com</a>
-        <a href="gallery.html" class="text-action-link">Gallery Archive</a>
+  <!-- 11. Footer (128px top padding, statement left, contact right, grouped links, giant closing mark) -->
+  <footer class="site-footer" id="contact">
+    <div class="editorial-grid footer-top">
+      <div class="footer-statement">
+        <span class="ui-label">Available For Collaborations</span>
+        <h2>Balamurugan Karmuhil<br>From sketch to screen.</h2>
+      </div>
+
+      <div class="footer-contact-area">
+        <span class="ui-label">Direct Contact</span>
+        <p>Open to 3D animation, VFX, and spatial AR projects across film, interactive media, and games.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+          <a href="mailto:balamurugan.in16@gmail.com" class="btn-filled">Email Me</a>
+          <a href="tel:+919443342582" class="text-action-link">+91 9443342582</a>
+        </div>
+      </div>
+
+      <div class="footer-links-row">
+        <div class="footer-link-col">
+          <span class="ui-label" style="opacity: 0.6;">Work</span>
+          <a href="#work">Selected Projects</a>
+          <a href="#chapter-animation">Animation Chapter</a>
+          <a href="#chapter-interactive">AR &amp; Games Chapter</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="ui-label" style="opacity: 0.6;">Archive</span>
+          <a href="gallery.html">All 94 Works</a>
+          <a href="gallery.html?category=movie">Oh Butterfly Stills</a>
+          <a href="gallery.html?category=reels">Motion Reels</a>
+        </div>
+        <div class="footer-link-col">
+          <span class="ui-label" style="opacity: 0.6;">About</span>
+          <a href="#editorial-intro">Practice</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Technical Arsenal</a>
+        </div>
       </div>
     </div>
 
-    <div class="footer-right">
-      <span class="eyebrow">Stay Creative &mdash; Balamurugan K</span>
+    <div class="footer-closing-mark">
+      <a href="mailto:balamurugan.in16@gmail.com" aria-label="Send email to Balamurugan Karmuhil">
+        <svg viewBox="0 0 880 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="0" y="192" fill="currentColor" font-family="Swizzy, 'Schibsted Grotesk', Arial, sans-serif" font-weight="500" font-size="220" letter-spacing="-6">Contact</text>
+        </svg>
+      </a>
     </div>
   </footer>
 
@@ -451,7 +623,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media Preview">
     <div class="lightbox-frame">
       <div class="lightbox-topbar">
-        <span class="eyebrow" id="lightbox-title">Preview</span>
+        <span class="ui-label" id="lightbox-title">Preview</span>
         <div class="lightbox-controls">
           <button type="button" class="lightbox-btn" id="lightbox-close">Close [ESC]</button>
         </div>
