@@ -62,7 +62,7 @@
       <div class="editorial-grid">
         <div class="masthead-mark-col">
           <h1 class="sr-only">Balamurugan Karmuhil &mdash; 3D Generalist</h1>
-          <!-- Original 3D Generalist graphic mark (~417 x 150px silhouette) -->
+          <!-- 3D Generalist graphic mark (~417 x 150px silhouette) -->
           <svg class="bala-mark" viewBox="0 0 417 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <text x="0" y="66" fill="currentColor" font-family="Swizzy, 'Schibsted Grotesk', Arial, sans-serif" font-weight="500" font-size="74" letter-spacing="-2">3D</text>
             <text x="0" y="134" fill="currentColor" font-family="Swizzy, 'Schibsted Grotesk', Arial, sans-serif" font-weight="500" font-size="74" letter-spacing="-2">Generalist</text>
@@ -72,33 +72,38 @@
         <div class="masthead-intro-col">
           <div class="intro-lines">
             <span class="intro-line-mask"><span class="intro-line-inner">Balamurugan Karmuhil</span></span>
+            <span class="intro-line-mask"><span class="intro-line-inner">3D animator &amp; VFX artist</span></span>
             <span class="intro-line-mask">
               <span class="intro-line-inner">
-                I work in
-                <span class="role-cycle-wrap" aria-live="polite">
-                  <span class="role-word is-active">Animation.</span>
-                  <span class="role-word is-entering">AR.</span>
-                  <span class="role-word is-entering">Games.</span>
+                I build
+                <span class="sr-only">AR experiences, 3D worlds and game assets.</span>
+                <span class="role-cycle-wrap" aria-hidden="true">
+                  <span class="role-word is-active">AR experiences.</span>
+                  <span class="role-word is-entering">3D worlds.</span>
+                  <span class="role-word is-entering">game assets.</span>
                 </span>
               </span>
             </span>
-            <span class="intro-line-mask"><span class="intro-line-inner">From sketch to screen.</span></span>
           </div>
 
-          <!-- Reel Action (183 x 68px, #141414, 52x52px #fecc33 preview at 8px inset) -->
-          <button type="button" class="reel-action" id="masthead-reel-btn" data-lightbox-video="gallery/Reels/Reels-1.mp4" data-lightbox-title="Balamurugan Karmuhil — 3D Animation &amp; VFX Reel">
-            <span class="reel-preview-tile">
-              <video src="gallery/Reels/Reels-1.mp4" autoplay muted loop playsinline></video>
-            </span>
-            <span class="reel-action-label">Watch<br>reel</span>
-          </button>
+          <div class="masthead-actions">
+            <!-- Reel Action (183 x 68px, #141414, 52x52px #fecc33 preview at 8px inset) -->
+            <button type="button" class="reel-action" id="masthead-reel-btn" data-lightbox-video="gallery/Reels/Reels-1.mp4" data-lightbox-title="Animation Clip 01 (Reel)">
+              <span class="reel-preview-tile">
+                <video id="masthead-reel-video" src="gallery/Reels/Reels-1.mp4" poster="Oh-ButterFly-poster.png" autoplay muted loop playsinline></video>
+                <span class="reel-play-badge" aria-hidden="true">&#9654;</span>
+              </span>
+              <span class="reel-action-label">Watch<br>reel</span>
+            </button>
+            <a href="#work" class="text-action-link">OH BUTTERFLY! feature &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 3. Edge-to-Edge Search Board (height 700px, #f5f5f5, 32px 10%-ink grid) -->
     <section class="board" id="search-board" aria-label="Interactive Still Board and Search">
-      <div class="board-stills-layer" id="board-stills-layer" aria-hidden="true"></div>
+      <div class="board-stills-layer" id="board-stills-layer"></div>
 
       <div class="board-search-wrap" id="board-search-wrap">
         <form class="search-pill" id="board-search-form" role="search">
@@ -106,7 +111,7 @@
             type="text"
             id="board-search-input"
             placeholder="CHARACTER ANIMATION"
-            aria-label="Search portfolio by title, tool, or discipline">
+            aria-label="Filter projects or search the 94-item archive">
           <button type="button" class="search-clear-btn" id="board-search-clear" hidden>Clear</button>
           <button type="submit" class="search-submit-capsule">
             <span>Search</span>
@@ -115,19 +120,6 @@
         </form>
       </div>
     </section>
-
-    <!-- Compact Fixed Bottom Search Variant (432 x 72px, 24px above bottom) -->
-    <div class="floating-search" id="floating-search" aria-hidden="true">
-      <form class="search-pill" id="floating-search-form" role="search">
-        <input
-          type="text"
-          id="floating-search-input"
-          placeholder="SEARCH WORK OR GALLERY..."
-          aria-label="Floating portfolio search">
-        <button type="button" class="search-clear-btn" id="floating-search-clear" hidden>Clear</button>
-        <button type="submit" class="search-submit-capsule">Search</button>
-      </form>
-    </div>
 
     <!-- 4. Credits / Tools Strip (180px padding, 58px gap, 34px continuous track) -->
     <section class="credits-section" id="credits-section" aria-label="Production Pipeline Tools">
@@ -170,16 +162,16 @@
 
         <figure class="process-triptych">
           <div class="process-frame">
-            <img src="gallery/Characters/floorplan-1.webp" alt="Spatial blockout and architectural layout" loading="lazy">
-            <figcaption class="ui-label">01 / Spatial Blockout</figcaption>
+            <img src="gallery/Characters/floorplan-1.webp" alt="Architectural layout study" loading="lazy">
+            <figcaption class="ui-label">Architectural layout</figcaption>
           </div>
           <div class="process-frame">
-            <img src="gallery/Characters/warrior-1.jpg" alt="Character sculpting and look development" loading="lazy">
-            <figcaption class="ui-label">02 / Lookdev &amp; Lighting</figcaption>
+            <img src="gallery/Characters/warrior-1.jpg" alt="Character study render" loading="lazy">
+            <figcaption class="ui-label">Character study</figcaption>
           </div>
           <div class="process-frame">
-            <img src="Oh-ButterFly-poster.png" alt="Oh Butterfly feature film final render" loading="lazy">
-            <figcaption class="ui-label">03 / Final Feature Frame</figcaption>
+            <img src="Oh-ButterFly-poster.png" alt="OH BUTTERFLY feature film poster" loading="lazy">
+            <figcaption class="ui-label">OH BUTTERFLY! poster</figcaption>
           </div>
         </figure>
       </div>
@@ -192,7 +184,7 @@
           <!-- Panel 1 -->
           <div class="showcase-panel">
             <div class="showcase-p1-content">
-              <span class="ui-label">Selected Work &mdash; 94 Archive Stills</span>
+              <span class="ui-label">Selected Work &mdash; 94 Archive Items</span>
               <h2 class="chapter-title" style="margin-top: 16px;">Crafted<br>In Motion</h2>
               <p class="showcase-copy">
                 Feature-film 3D pipelines, award-winning animated shorts, medical clinical visualizations, and Unity AR experiences.
@@ -249,32 +241,33 @@
       </div>
     </section>
 
-    <!-- 8. First Project Feature (Selected Works) -->
+    <!-- 8. First Project Feature (Selected projects) -->
     <section class="feature-section" id="work">
       <div class="editorial-grid">
         <div class="feature-head">
-          <span class="ui-label">Film, Motion &amp; Recognition</span>
-          <h2>Selected Animation &amp; VFX Works</h2>
+          <span class="ui-label">Film, Animation, Medical &amp; Campaigns</span>
+          <h2>Selected projects</h2>
           <p>
-            Use the search bar above to filter projects by title, tool, or discipline, or open any still or sequence in full view.
+            Search filters the 9 featured project cards below, or searches all 94 items in the archive.
           </p>
         </div>
 
         <div class="works-grid" id="works-grid">
-          <!-- Feature Film -->
+          <!-- Feature Film (Leads with verified production still + poster as supporting artwork) -->
           <article class="work-card span-7" data-search="oh butterfly feature film 3d pipeline blender lighting rendering animation">
             <div class="work-card-media">
-              <img src="Oh-ButterFly-poster.png" alt="OH BUTTERFLY Feature Film Poster" loading="lazy">
+              <img src="gallery/Movie/They%20say%20your%20first%20film%20is%20one%20you%20never%20forget.%20%F0%9F%A6%8BWorking%20on%20OH%20BUTTERFLY%20was%20a%20masterclass%201.webp" alt="OH BUTTERFLY! Feature Film Production Still" loading="lazy">
             </div>
             <div class="work-card-body">
               <span class="ui-label">01 / Feature Film</span>
               <h3 class="work-card-title">OH BUTTERFLY! (Feature Film)</h3>
               <p class="work-card-desc">
-                Spearheaded the entire 3D production pipeline from pre-visualization to final rendering—managing asset creation, texturing, lighting, and seamless integration into live-action plates.
+                Built the 3D production pipeline from pre-visualization and asset creation to texturing, lighting, and live-action plate integration.
               </p>
               <div class="work-card-actions">
                 <a href="https://youtu.be/r-2tGNQQ5jc" target="_blank" rel="noopener noreferrer" class="btn-filled">Watch Video</a>
-                <a href="gallery.html?category=movie" class="text-action-link">View Film Stills</a>
+                <button type="button" class="text-action-link" style="background:none;border-top:none;border-left:none;border-right:none;cursor:pointer;" data-lightbox-src="Oh-ButterFly-poster.png" data-lightbox-title="OH BUTTERFLY! — Supporting Poster">View Poster</button>
+                <a href="gallery.html?category=movie" class="text-action-link">View 4 Film Stills</a>
               </div>
             </div>
           </article>
@@ -381,53 +374,25 @@
           </article>
 
           <!-- Fabiware 3D Bunny -->
-          <article class="work-card span-4" data-search="fabiware 3d bunny mascot character design topology blender">
+          <article class="work-card span-12" style="grid-column: span 6;" data-search="fabiware 3d bunny mascot character design topology blender">
             <div class="work-card-media">
               <img src="gallery/Characters/rabbitbot-1.webp" alt="3D Character Mascot Design" loading="lazy">
             </div>
             <div class="work-card-body">
-              <span class="ui-label">07 / Character Design</span>
+              <span class="ui-label">07 / Character Commission</span>
               <h3 class="work-card-title">Fabiware 3D Bunny</h3>
               <p class="work-card-desc">
-                Whimsical 3D brand mascot designed, modeled, and animated with clean deformation topology.
-              </p>
-            </div>
-          </article>
-
-          <!-- AR Landmark Explorer -->
-          <article class="work-card span-4" data-search="ar landmark explorer unity augmented reality taj mahal pisa">
-            <div class="work-card-media">
-              <img src="gallery/Characters/building-1.webp" alt="AR Landmark Architecture 3D" loading="lazy">
-            </div>
-            <div class="work-card-body">
-              <span class="ui-label">08 / Augmented Reality</span>
-              <h3 class="work-card-title">AR Landmark Explorer</h3>
-              <p class="work-card-desc">
-                Unity AR app placing life-sized 3D models of the Taj Mahal and Leaning Tower of Pisa in physical space.
-              </p>
-            </div>
-          </article>
-
-          <!-- Image Recognition AR -->
-          <article class="work-card span-4" data-search="image recognition ar interactive print unity 8th wall webar">
-            <div class="work-card-media">
-              <img src="gallery/Characters/creature-1.webp" alt="Image Recognition AR 3D Creature" loading="lazy">
-            </div>
-            <div class="work-card-body">
-              <span class="ui-label">09 / Interactive AR</span>
-              <h3 class="work-card-title">Image Recognition AR</h3>
-              <p class="work-card-desc">
-                Interactive AR experiences built with Unity and 8th Wall, triggered by real-time image recognition to bridge print media and 3D.
+                Designed, modeled, and animated a 3D brand mascot for Fabiware with clean deformation topology.
               </p>
             </div>
           </article>
 
           <div class="empty-state" id="work-empty-state" hidden>
-            <p class="ui-label">No matching projects found</p>
-            <p style="margin-top: 12px;">Try searching for <strong>Butterfly</strong>, <strong>Medical</strong>, <strong>AR</strong>, or explore the full 94-piece gallery.</p>
-            <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <p class="ui-label">No matching featured projects</p>
+            <p id="work-empty-msg" style="margin-top: 12px;">Try searching for <strong>Butterfly</strong>, <strong>Medical</strong>, <strong>AR</strong>, or search the 94-item archive.</p>
+            <div style="margin-top: 20px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; align-items: center;">
               <button type="button" class="btn-filled" id="work-reset-btn">Clear Search</button>
-              <a href="gallery.html" class="text-action-link" style="align-self: center;">Search Full Gallery &rarr;</a>
+              <a href="gallery.html" id="work-archive-link" class="text-action-link">Search archive &rarr;</a>
             </div>
           </div>
         </div>
@@ -448,40 +413,69 @@
       <div class="chapter-graphic-half is-orange" aria-hidden="true"></div>
     </section>
 
-    <!-- 10. Second Project Feature (AR Moments + Experience + Arsenal + Education) -->
+    <!-- 10. Second Project Feature (Dedicated AR Projects + Asset Studies + Experience + Arsenal) -->
     <section class="feature-section" id="interactive-feature">
       <div class="editorial-grid">
         <div class="feature-head">
-          <span class="ui-label">AR Landmark Explorer &amp; Background</span>
+          <span class="ui-label">AR &amp; Interactive Projects</span>
           <h2>Spatial Interaction &amp; Technical Arsenal</h2>
           <p>
-            Three stages of real-time AR deployment alongside production experience, toolset, and engineering foundations.
+            Unity AR and 8th Wall experiences alongside 3D architectural asset studies, production experience, and engineering foundations.
           </p>
         </div>
 
-        <!-- Three Labeled Media Moments -->
+        <!-- Dedicated AR Project Cards (also filtered by homepage search) -->
+        <div class="works-grid" id="interactive-projects-grid" style="margin-bottom: 48px;">
+          <article class="work-card span-6" data-search="ar landmark explorer unity augmented reality taj mahal pisa">
+            <div class="work-card-media">
+              <img src="gallery/Characters/building-1.webp" alt="Architectural landmark 3D asset study" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">08 / Augmented Reality</span>
+              <h3 class="work-card-title">AR Landmark Explorer</h3>
+              <p class="work-card-desc">
+                Built a Unity AR application that detects horizontal planes and anchors life-sized 3D models of the Taj Mahal and Leaning Tower of Pisa in physical space.
+              </p>
+            </div>
+          </article>
+
+          <article class="work-card span-6" data-search="image recognition ar interactive print unity 8th wall webar">
+            <div class="work-card-media">
+              <img src="gallery/Characters/creature-1.webp" alt="3D creature asset study for AR" loading="lazy">
+            </div>
+            <div class="work-card-body">
+              <span class="ui-label">09 / Interactive AR</span>
+              <h3 class="work-card-title">Image Recognition AR</h3>
+              <p class="work-card-desc">
+                Built interactive AR experiences with Unity and 8th Wall triggered by image recognition, bridging printed targets and real-time 3D models.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Three Labeled 3D Asset Studies for AR -->
         <div class="moments-grid">
           <article class="moment-card">
-            <img src="gallery/Characters/floorplan-1.webp" alt="Plane Detection Stage" loading="lazy">
+            <img src="gallery/Characters/floorplan-1.webp" alt="Spatial layout 3D study" loading="lazy">
             <div class="moment-card-body">
-              <span class="ui-label">Moment 01 / Plane Detection</span>
-              <p>Surface tracking and spatial scale calibration for real-world environments.</p>
+              <span class="ui-label">Asset Study 01 / Spatial Layout</span>
+              <p>Architectural floorplan study used to calibrate real-world scale and proportion.</p>
             </div>
           </article>
 
           <article class="moment-card">
-            <img src="gallery/Characters/lowpolybuilding-1.webp" alt="Model Placement Stage" loading="lazy">
+            <img src="gallery/Characters/lowpolybuilding-1.webp" alt="Low-poly landmark mesh" loading="lazy">
             <div class="moment-card-body">
-              <span class="ui-label">Moment 02 / Model Placement</span>
-              <p>Optimized Unity 3D landmark meshes anchored cleanly to detected surfaces.</p>
+              <span class="ui-label">Asset Study 02 / Low-Poly Mesh</span>
+              <p>Lightweight building geometry optimized for mobile AR frame rates in Unity and 8th Wall.</p>
             </div>
           </article>
 
           <article class="moment-card">
-            <img src="gallery/Characters/building-2.webp" alt="Final AR View" loading="lazy">
+            <img src="gallery/Characters/building-2.webp" alt="Architectural detail render" loading="lazy">
             <div class="moment-card-body">
-              <span class="ui-label">Moment 03 / Final View</span>
-              <p>Real-time lighting and interactive inspection at life-sized architectural scale.</p>
+              <span class="ui-label">Asset Study 03 / Detail Render</span>
+              <p>Textured architectural elevation prepared for interactive 3D inspection.</p>
             </div>
           </article>
         </div>

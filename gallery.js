@@ -73,8 +73,8 @@ document.addEventListener('DOMContentLoaded', () => {
     GALLERY_ITEMS.push({
       id: `reel-${i}`,
       category: 'reels',
-      series: 'Motion Reels',
-      title: `3D Animation & VFX Reel — 0${i}`,
+      series: 'Animation Clips',
+      title: `Animation Clip 0${i} (Reel)`,
       type: 'video',
       src: `gallery/Reels/Reels-${i}.mp4`
     });
@@ -168,30 +168,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let cardObserver = null;
+  let masonryResizeObserver = null;
+
+  function updateCardSpan(card) {
+    const height = card.getBoundingClientRect().height;
+    if (height > 0) {
+      card.style.gridRowEnd = `span ${Math.ceil((height + 20) / 8)}`;
+    }
+  }
+
   function observeGalleryCards() {
     if (cardObserver) cardObserver.disconnect();
+    if (masonryResizeObserver) masonryResizeObserver.disconnect();
+
     const cards = archiveContainer.querySelectorAll('.gallery-card.card-reveal');
-    if (!('IntersectionObserver' in window)) {
-      cards.forEach((c) => c.classList.add('is-visible'));
-      return;
+
+    if ('ResizeObserver' in window) {
+      masonryResizeObserver = new ResizeObserver((entries) => {
+        entries.forEach((entry) => updateCardSpan(entry.target));
+      });
+      cards.forEach((c) => masonryResizeObserver.observe(c));
+    } else {
+      cards.forEach((c) => updateCardSpan(c));
     }
 
-    cardObserver = new IntersectionObserver(
-      (entries) => {
-        let batchDelay = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${batchDelay}ms`;
-            entry.target.classList.add('is-visible');
-            batchDelay = Math.min(batchDelay + 45, 360);
-            cardObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
-    );
-
-    cards.forEach((c) => cardObserver.observe(c));
+    if (typeof window.__createCardRevealObserver === 'function') {
+      cardObserver = window.__createCardRevealObserver(cards, () => window.innerWidth <= 390);
+    } else {
+      cards.forEach((c) => c.classList.add('is-visible'));
+    }
   }
 
   function createGalleryCard(item, globalIndex) {
@@ -373,27 +378,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (movieItems.length > 0) {
       archiveContainer.appendChild(
-        renderCategorySection('Feature Film Production', 'Oh Butterfly! — Film Stills', movieItems, false)
+        renderCategorySection('Film Commission', 'Oh Butterfly! — Film Stills', movieItems, false)
       );
     }
 
     if (charItems.length > 0) {
       archiveContainer.appendChild(
-        renderCategorySection('25 Organized Series', '3D Characters & Assets', charItems, true)
+        renderCategorySection('25 Study Series', '3D Character & Asset Studies', charItems, true)
       );
     }
 
     if (reelItems.length > 0) {
       archiveContainer.appendChild(
-        renderCategorySection('Animation & VFX', 'Motion Reels', reelItems, false)
+        renderCategorySection('Animation & VFX', 'Animation Clips (Reels)', reelItems, false)
       );
     }
 
     observeGalleryCards();
   }
 
-  function openGalleryLightbox(index) {
+  function openGalleryLightbox(index, moveFocus = true) {
     if (index < 0 || index >= filteredItems.length) return;
+    if (moveFocus && typeof window.__setLightboxTrigger === 'function') {
+      window.__setLightboxTrigger(document.activeElement);
+    }
     currentLightboxIndex = index;
     const item = filteredItems[index];
 
@@ -416,6 +424,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (moveFocus) {
+      const closeBtn = document.getElementById('lightbox-close');
+      if (closeBtn) closeBtn.focus();
+    }
   }
 
   // Category button events
@@ -465,13 +477,13 @@ document.addEventListener('DOMContentLoaded', () => {
   lightboxPrev.addEventListener('click', () => {
     if (filteredItems.length === 0) return;
     const prevIdx = (currentLightboxIndex - 1 + filteredItems.length) % filteredItems.length;
-    openGalleryLightbox(prevIdx);
+    openGalleryLightbox(prevIdx, false);
   });
 
   lightboxNext.addEventListener('click', () => {
     if (filteredItems.length === 0) return;
     const nextIdx = (currentLightboxIndex + 1) % filteredItems.length;
-    openGalleryLightbox(nextIdx);
+    openGalleryLightbox(nextIdx, false);
   });
 
   document.addEventListener('keydown', (e) => {

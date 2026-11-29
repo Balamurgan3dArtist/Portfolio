@@ -357,13 +357,32 @@ a {
   transform: translateY(-1px);
 }
 
+.masthead-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .reel-preview-tile {
+  position: relative;
   width: 52px;
   height: 52px;
   border-radius: 4px;
   background-color: var(--yellow);
   overflow: hidden;
   flex-shrink: 0;
+}
+
+.reel-play-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--paper);
+  text-shadow: 0 1px 2px rgba(20, 20, 20, 0.7);
+  pointer-events: none;
 }
 
 .reel-preview-tile video {
@@ -409,6 +428,8 @@ a {
 
 .board-still {
   position: absolute;
+  padding: 0;
+  font: inherit;
   transform: translate(-50%, -50%) scale(0.86);
   opacity: 0;
   border-radius: 16px;
@@ -1326,7 +1347,10 @@ a {
 .gallery-structured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 20px;
+  grid-auto-rows: 8px;
+  column-gap: 20px;
+  row-gap: 0;
+  align-items: start;
 }
 
 .gallery-card {
@@ -1337,20 +1361,21 @@ a {
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  margin-bottom: 20px;
   transition: border-color 160ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gallery-card.card-reveal {
   opacity: 0;
-  transform: translateY(16px) scale(0.97);
-  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+  transform: translateY(24px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 160ms ease;
 }
 
 .gallery-card.card-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 .gallery-card:hover {
@@ -1361,13 +1386,8 @@ a {
 .gallery-card-thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
   background-color: var(--canvas);
-}
-
-.gallery-card-thumb.reel-thumb {
-  aspect-ratio: 9 / 12;
 }
 
 .gallery-card-hover-pill {
@@ -1395,8 +1415,8 @@ a {
 .gallery-card img,
 .gallery-card video {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  display: block;
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1621,14 +1641,62 @@ a {
   .gallery-structured-grid { grid-template-columns: 1fr; }
 }
 
+/* Card Scroll-Reveal Animation */
+.card-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 160ms ease;
+}
+
+.card-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-animate.is-immediate,
+.gallery-card.card-reveal.is-immediate {
+  opacity: 1;
+  transform: none;
+  transition: none !important;
+}
+
+@media (max-width: 767px) {
+  .card-animate {
+    transform: translateY(12px);
+    transition-duration: 350ms, 350ms, 160ms;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .gallery-card.card-reveal {
+    transform: translateY(12px);
+    transition-duration: 350ms, 350ms, 160ms;
+    transition-delay: 0ms !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-line-inner { transform: none; animation: none; }
   .credits-track { animation: none; }
   .role-word { transition: none; }
-  .board-still, .gallery-card.card-reveal {
+  .board-still, .gallery-card.card-reveal, .card-animate {
     transition: none;
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
   }
-  .gallery-card.card-reveal { transform: none; }
+  .gallery-card.card-reveal, .card-animate { transform: none; }
+
+  /* Stack horizontal showcase at every width under reduced motion */
+  .showcase-outer { height: auto; }
+  .showcase-sticky { position: static; height: auto; }
+  .showcase-track { flex-direction: column; width: 100%; transform: none !important; }
+  .showcase-panel {
+    width: 100%;
+    height: auto;
+    padding-block: 64px;
+  }
+  .floating-shapes { display: none; }
 }

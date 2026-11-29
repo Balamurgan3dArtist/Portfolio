@@ -1,7 +1,16 @@
-// script.js — Choreography, Search Board, Role Cycle, Scroll Showcase & Lightbox
+// script.js — Choreography, Curated Search Board, Slot Reuse, Focus-Trapped Lightbox & Showcase
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // =========================================================================
+  // 0. Masthead Reel Video: Poster-only on Reduced Motion
+  // =========================================================================
+  const mastheadReelVideo = document.getElementById('masthead-reel-video');
+  if (mastheadReelVideo && prefersReducedMotion) {
+    mastheadReelVideo.removeAttribute('autoplay');
+    mastheadReelVideo.pause();
+  }
 
   // =========================================================================
   // 1. Navigation, Mobile Menu & Work Disclosure
@@ -76,11 +85,15 @@ document.addEventListener('DOMContentLoaded', () => {
     updateNavActive();
   }
 
-  // Topbar Reel button triggers masthead reel
+  // Topbar Reel button triggers masthead reel with consistent focus return
   const navReelBtn = document.getElementById('nav-reel-btn');
   const mastheadReelBtn = document.getElementById('masthead-reel-btn');
   if (navReelBtn && mastheadReelBtn) {
-    navReelBtn.addEventListener('click', () => mastheadReelBtn.click());
+    navReelBtn.addEventListener('click', () => {
+      const vidSrc = mastheadReelBtn.getAttribute('data-lightbox-video');
+      const title = mastheadReelBtn.getAttribute('data-lightbox-title') || 'Animation Clip 01 (Reel)';
+      openLightboxVideo(vidSrc, title, navReelBtn);
+    });
   }
 
   // =========================================================================
@@ -99,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       next.classList.remove('is-leaving');
       next.classList.add('is-entering');
-      // Force reflow so entering starts from translateY(100%)
       void next.offsetWidth;
       next.classList.remove('is-entering');
       next.classList.add('is-active');
@@ -114,19 +126,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. Search Board (10 Exact Anchor Slots x 4 Sets of 10 Stills)
+  // 3. Curated Search Board (10 Reused Slot Buttons x 4 Curated Sets)
   // =========================================================================
   const BOARD_SLOTS = [
-    { x: 115, y: 171, w: 186, h: 115, mobileHide: false },  // Left middle
-    { x: 675, y: 680, w: 243, h: 146, mobileHide: false },  // Bottom center
-    { x: 1260, y: 241, w: 266, h: 266, mobileHide: false }, // Right edge
-    { x: 498, y: 191, w: 89, h: 55, mobileHide: true },     // Small inner left
-    { x: 1219, y: 681, w: 82, h: 103, mobileHide: true },   // Bottom right
-    { x: 1015, y: 173, w: 91, h: 54, mobileHide: true },    // Small inner right
-    { x: 224, y: 571, w: 266, h: 164, mobileHide: false },  // Lower left
-    { x: 1029, y: 521, w: 164, h: 164, mobileHide: true },  // Lower right
-    { x: 344, y: 40, w: 129, h: 129, mobileHide: false },   // Upper left
-    { x: 756, y: 80, w: 252, h: 252, mobileHide: false }    // Upper center
+    { x: 115, y: 171, w: 186, h: 115, mobileHide: false },
+    { x: 675, y: 680, w: 243, h: 146, mobileHide: false },
+    { x: 1260, y: 241, w: 266, h: 266, mobileHide: false },
+    { x: 498, y: 191, w: 89, h: 55, mobileHide: true },
+    { x: 1219, y: 681, w: 82, h: 103, mobileHide: true },
+    { x: 1015, y: 173, w: 91, h: 54, mobileHide: true },
+    { x: 224, y: 571, w: 266, h: 164, mobileHide: false },
+    { x: 1029, y: 521, w: 164, h: 164, mobileHide: true },
+    { x: 344, y: 40, w: 129, h: 129, mobileHide: false },
+    { x: 756, y: 80, w: 252, h: 252, mobileHide: false }
   ];
 
   const BOARD_GROUPS = [
@@ -146,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     {
-      query: 'AR LANDMARKS',
+      query: 'ARCHITECTURE STUDIES',
       stills: [
         { src: 'gallery/Characters/building-1.webp', title: 'Building — 01' },
         { src: 'gallery/Characters/floorplan-1.webp', title: 'Floorplan — 01' },
@@ -156,23 +168,23 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'gallery/Characters/floorplan-3.webp', title: 'Floorplan — 03' },
         { src: 'gallery/Characters/lowpolybuilding-2.webp', title: 'Low-Poly Building — 02' },
         { src: 'gallery/Characters/floorplan-4.webp', title: 'Floorplan — 04' },
-        { src: 'gallery/Characters/car-1.webp', title: 'Car — 01' },
-        { src: 'gallery/Characters/nest-1.webp', title: 'Nest — 01' }
+        { src: 'gallery/Characters/nest-1.webp', title: 'Nest — 01' },
+        { src: 'gallery/Characters/nest-2.webp', title: 'Nest — 02' }
       ]
     },
     {
-      query: 'GAME ENVIRONMENTS',
+      query: 'GAME ASSETS',
       stills: [
         { src: 'gallery/Characters/lowpolycar-1.jpg', title: 'Low-Poly Car — 01' },
         { src: 'gallery/Characters/bike-1.jpg', title: 'Bike — 01' },
-        { src: 'gallery/Characters/warrior-2.jpg', title: 'Warrior — 02' },
+        { src: 'gallery/Characters/car-1.webp', title: 'Car — 01' },
         { src: 'gallery/Characters/creature-1.webp', title: 'Creature — 01' },
         { src: 'gallery/Characters/lowpolycar-2.jpg', title: 'Low-Poly Car — 02' },
         { src: 'gallery/Characters/bike-2.jpg', title: 'Bike — 02' },
-        { src: 'gallery/Characters/warrior-3.jpg', title: 'Warrior — 03' },
+        { src: 'gallery/Characters/car-2.webp', title: 'Car — 02' },
         { src: 'gallery/Characters/creature-2.webp', title: 'Creature — 02' },
         { src: 'gallery/Characters/lowpolycar-3.jpg', title: 'Low-Poly Car — 03' },
-        { src: 'gallery/Characters/car-2.webp', title: 'Car — 02' }
+        { src: 'gallery/Characters/lowpolycar-4.jpg', title: 'Low-Poly Car — 04' }
       ]
     },
     {
@@ -186,85 +198,122 @@ document.addEventListener('DOMContentLoaded', () => {
         { src: 'gallery/Characters/bee-2.webp', title: 'Bee — 02' },
         { src: 'gallery/Characters/tea-2.webp', title: 'Tea — 02' },
         { src: 'gallery/Characters/goor-2.webp', title: 'Goor — 02' },
-        { src: 'gallery/Characters/vivi-1.webp', title: 'Vivi — 01' },
-        { src: 'gallery/Characters/girl-1.webp', title: 'Girl — 01' }
+        { src: 'gallery/Characters/rabbitbot-3.webp', title: 'Rabbit Bot — 03' },
+        { src: 'gallery/Characters/bee-3.webp', title: 'Bee — 03' }
       ]
     }
   ];
 
+  const searchBoard = document.getElementById('search-board');
   const stillsLayer = document.getElementById('board-stills-layer');
-  const boardSearchWrap = document.getElementById('board-search-wrap');
   const boardInput = document.getElementById('board-search-input');
   const boardClear = document.getElementById('board-search-clear');
   const boardForm = document.getElementById('board-search-form');
-  const floatingSearch = document.getElementById('floating-search');
-  const floatingInput = document.getElementById('floating-search-input');
-  const floatingClear = document.getElementById('floating-search-clear');
-  const floatingForm = document.getElementById('floating-search-form');
 
   let currentGroupIdx = 0;
+  let boardInView = true;
+  let boardSlotButtons = [];
 
-  function renderBoardGroup(groupIdx, immediate = false) {
+  function initBoardSlots() {
     if (!stillsLayer) return;
+    stillsLayer.innerHTML = '';
+    boardSlotButtons = BOARD_SLOTS.map((slot) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'board-still';
+      if (slot.mobileHide) btn.setAttribute('data-mobile-hide', 'true');
+      btn.style.left = `${(slot.x / 1348) * 100}%`;
+      btn.style.top = `${(slot.y / 700) * 100}%`;
+      btn.style.width = `${(slot.w / 1348) * 100}%`;
+      btn.style.aspectRatio = `${slot.w} / ${slot.h}`;
+
+      const img = document.createElement('img');
+      img.decoding = 'async';
+      btn.appendChild(img);
+
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.stillSrc;
+        const title = btn.dataset.stillTitle;
+        if (src) openLightboxImage(src, title, btn);
+      });
+
+      stillsLayer.appendChild(btn);
+      return btn;
+    });
+  }
+
+  function decodeGroupImages(group) {
+    return Promise.allSettled(
+      group.stills.map((s) => {
+        const pre = new Image();
+        pre.src = s.src;
+        return pre.decode ? pre.decode().catch(() => {}) : Promise.resolve();
+      })
+    );
+  }
+
+  async function renderBoardGroup(groupIdx, immediate = false) {
+    if (!stillsLayer || boardSlotButtons.length === 0) return;
     const group = BOARD_GROUPS[groupIdx];
-    const existing = stillsLayer.querySelectorAll('.board-still');
 
-    const mountNew = () => {
-      stillsLayer.innerHTML = '';
-      group.stills.forEach((still, idx) => {
-        const slot = BOARD_SLOTS[idx];
-        const el = document.createElement('div');
-        el.className = 'board-still';
-        if (slot.mobileHide) el.setAttribute('data-mobile-hide', 'true');
-        el.style.left = `${(slot.x / 1348) * 100}%`;
-        el.style.top = `${(slot.y / 700) * 100}%`;
-        el.style.width = `${(slot.w / 1348) * 100}%`;
-        el.style.aspectRatio = `${slot.w} / ${slot.h}`;
-        el.setAttribute('title', still.title);
-
-        const img = document.createElement('img');
-        img.src = still.src;
-        img.alt = still.title;
-        img.loading = 'eager';
-        el.appendChild(img);
-
-        el.addEventListener('click', () => openLightboxImage(still.src, still.title));
-        stillsLayer.appendChild(el);
-
-        if (immediate || prefersReducedMotion) {
-          el.classList.add('is-shown');
-        } else {
-          setTimeout(() => el.classList.add('is-shown'), idx * 25);
-        }
+    if (!immediate && !prefersReducedMotion) {
+      boardSlotButtons.forEach((btn) => {
+        btn.classList.remove('is-shown');
+        btn.classList.add('is-exiting');
       });
-    };
-
-    if (existing.length > 0 && !immediate && !prefersReducedMotion) {
-      existing.forEach((el) => {
-        el.classList.remove('is-shown');
-        el.classList.add('is-exiting');
-      });
-      setTimeout(mountNew, 220);
+      await Promise.all([
+        new Promise((r) => setTimeout(r, 220)),
+        decodeGroupImages(group)
+      ]);
     } else {
-      mountNew();
+      await decodeGroupImages(group);
     }
+
+    group.stills.forEach((still, idx) => {
+      const btn = boardSlotButtons[idx];
+      const img = btn.querySelector('img');
+      btn.dataset.stillSrc = still.src;
+      btn.dataset.stillTitle = still.title;
+      btn.setAttribute('aria-label', `Open ${still.title}`);
+      img.src = still.src;
+      img.alt = still.title;
+
+      btn.classList.remove('is-exiting');
+      if (immediate || prefersReducedMotion) {
+        btn.classList.add('is-shown');
+      } else {
+        setTimeout(() => btn.classList.add('is-shown'), idx * 25);
+      }
+    });
 
     if (boardInput && document.activeElement !== boardInput && !boardInput.value) {
       boardInput.setAttribute('placeholder', group.query);
     }
   }
 
-  if (stillsLayer) {
+  if (stillsLayer && searchBoard) {
+    initBoardSlots();
+
+    if ('IntersectionObserver' in window) {
+      const boardObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          boardInView = entry.isIntersecting;
+        });
+      });
+      boardObs.observe(searchBoard);
+    }
+
     if (prefersReducedMotion) {
       renderBoardGroup(0, true);
     } else {
       setTimeout(() => renderBoardGroup(0, false), 200);
       setInterval(() => {
-        const isSuspended =
-          (boardInput && (document.activeElement === boardInput || boardInput.value.trim() !== '')) ||
-          (floatingInput && (document.activeElement === floatingInput || floatingInput.value.trim() !== ''));
-        if (isSuspended) return;
-
+        const stillFocused = stillsLayer.contains(document.activeElement);
+        const searchActive =
+          boardInput && (document.activeElement === boardInput || boardInput.value.trim() !== '');
+        if (!boardInView || document.visibilityState === 'hidden' || stillFocused || searchActive) {
+          return;
+        }
         currentGroupIdx = (currentGroupIdx + 1) % BOARD_GROUPS.length;
         renderBoardGroup(currentGroupIdx, false);
       }, 3200);
@@ -272,83 +321,92 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 4. Shared Query, Floating Search Visibility & Cmd+/ Shortcut
+  // 4. Shared Query, Floating Search (inert), & Archive Deep Link
   // =========================================================================
-  const workCards = document.querySelectorAll('#works-grid .work-card');
+  const allProjectCards = document.querySelectorAll('#works-grid .work-card, #interactive-projects-grid .work-card');
   const workEmpty = document.getElementById('work-empty-state');
+  const workEmptyMsg = document.getElementById('work-empty-msg');
+  const workArchiveLink = document.getElementById('work-archive-link');
   const workResetBtn = document.getElementById('work-reset-btn');
 
-  function syncSearchInputs(val, source) {
-    if (boardInput && source !== boardInput) boardInput.value = val;
-    if (floatingInput && source !== floatingInput) floatingInput.value = val;
-    const hasVal = val.trim().length > 0;
-    if (boardClear) boardClear.hidden = !hasVal;
-    if (floatingClear) floatingClear.hidden = !hasVal;
+  function buildGalleryUrl(query) {
+    const q = query.trim();
+    if (!q) return 'gallery.html';
+    return `gallery.html?${new URLSearchParams({ q }).toString()}`;
+  }
+
+  function updateClearVisibility(val) {
+    if (boardClear) boardClear.hidden = val.trim().length === 0;
   }
 
   function filterPortfolioWorks(query) {
-    const q = query.trim().toLowerCase();
+    const raw = query.trim();
+    const q = raw.toLowerCase();
     let matches = 0;
-    workCards.forEach((card) => {
+    allProjectCards.forEach((card) => {
       const text = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
       const ok = !q || text.includes(q);
       card.style.display = ok ? '' : 'none';
       if (ok) matches++;
     });
+
     if (workEmpty) {
       workEmpty.hidden = matches > 0;
+      if (matches === 0 && raw) {
+        if (workEmptyMsg) {
+          workEmptyMsg.textContent = `No featured project matches "${raw}". Search the 94-item archive instead.`;
+        }
+        if (workArchiveLink) {
+          workArchiveLink.href = buildGalleryUrl(raw);
+          workArchiveLink.textContent = `Search archive for "${raw}" →`;
+        }
+      } else if (workArchiveLink) {
+        workArchiveLink.href = 'gallery.html';
+        workArchiveLink.textContent = 'Search archive →';
+      }
     }
+    return matches;
   }
 
-  [boardInput, floatingInput].forEach((input) => {
-    if (!input) return;
-    input.addEventListener('input', () => {
-      syncSearchInputs(input.value, input);
-      filterPortfolioWorks(input.value);
+  if (boardInput) {
+    boardInput.addEventListener('input', () => {
+      updateClearVisibility(boardInput.value);
+      filterPortfolioWorks(boardInput.value);
     });
-  });
+  }
 
-  [boardClear, floatingClear].forEach((btn) => {
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      syncSearchInputs('', null);
+  if (boardClear) {
+    boardClear.addEventListener('click', () => {
+      if (boardInput) boardInput.value = '';
+      updateClearVisibility('');
       filterPortfolioWorks('');
+      if (boardInput) boardInput.focus();
     });
-  });
+  }
 
   if (workResetBtn) {
     workResetBtn.addEventListener('click', () => {
-      syncSearchInputs('', null);
+      if (boardInput) boardInput.value = '';
+      updateClearVisibility('');
       filterPortfolioWorks('');
+      if (boardInput) boardInput.focus();
     });
   }
 
-  [boardForm, floatingForm].forEach((form) => {
-    if (!form) return;
-    form.addEventListener('submit', (e) => {
+  if (boardForm) {
+    boardForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = (boardInput ? boardInput.value : '').trim();
-      filterPortfolioWorks(val);
-      const workSec = document.getElementById('work');
-      if (workSec) {
-        workSec.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      const matches = filterPortfolioWorks(val);
+      if (val && matches === 0) {
+        window.location.href = buildGalleryUrl(val);
+        return;
+      }
+      const firstVisible = Array.from(allProjectCards).find((c) => c.style.display !== 'none');
+      if (firstVisible) {
+        firstVisible.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
       }
     });
-  });
-
-  // Show floating search when board search scrolls out of view
-  if (boardSearchWrap && floatingSearch && 'IntersectionObserver' in window) {
-    const floatObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const showFloating = !entry.isIntersecting && window.scrollY > 400;
-          floatingSearch.classList.toggle('is-visible', showFloating);
-          floatingSearch.setAttribute('aria-hidden', String(!showFloating));
-        });
-      },
-      { threshold: 0 }
-    );
-    floatObserver.observe(boardSearchWrap);
   }
 
   // Cmd+/ or Ctrl+/ focuses visible search input
@@ -360,9 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
         galleryInput.focus();
         return;
       }
-      if (floatingSearch && floatingSearch.classList.contains('is-visible') && floatingInput) {
-        floatingInput.focus();
-      } else if (boardInput) {
+      if (boardInput) {
         boardInput.focus();
       }
     }
@@ -414,15 +470,90 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 7. Lightbox Modal
+  // 6b. Row-Aware Scroll-Reveal for Project Cards & Gallery Thumbnails
+  // =========================================================================
+  function createCardRevealObserver(cards, isSingleColumnFn) {
+    if (!cards || cards.length === 0) return null;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      cards.forEach((card) => card.classList.add('is-immediate', 'is-visible'));
+      return null;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries.filter((e) => e.isIntersecting);
+        if (visibleEntries.length === 0) return;
+
+        const isSingleCol = typeof isSingleColumnFn === 'function' && isSingleColumnFn();
+
+        // Group intersecting cards by visual row, then sort left-to-right
+        const rows = new Map();
+        visibleEntries.forEach((entry) => {
+          const rect = entry.boundingClientRect;
+          const rowKey = Math.round(rect.top / 24);
+          if (!rows.has(rowKey)) rows.set(rowKey, []);
+          rows.get(rowKey).push({ el: entry.target, left: rect.left });
+        });
+
+        rows.forEach((rowItems) => {
+          rowItems.sort((a, b) => a.left - b.left);
+          rowItems.forEach((item, colIdx) => {
+            if (item.el.classList.contains('is-visible')) return;
+            const delay = isSingleCol ? 0 : Math.min(colIdx * 60, 180);
+            item.el.style.transitionDelay = `${delay}ms`;
+            item.el.classList.add('is-visible');
+            observer.unobserve(item.el);
+          });
+        });
+      },
+      // Trigger when the top of a card reaches 90% of the viewport height
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' }
+    );
+
+    cards.forEach((card) => {
+      card.addEventListener('focusin', () => {
+        if (!card.classList.contains('is-visible')) {
+          card.style.transitionDelay = '0ms';
+          card.classList.add('is-immediate', 'is-visible');
+          observer.unobserve(card);
+        }
+      });
+      observer.observe(card);
+    });
+
+    return observer;
+  }
+
+  window.__createCardRevealObserver = createCardRevealObserver;
+
+  const scrollCards = document.querySelectorAll(
+    '.process-frame, .work-card, .moment-card, .surface-card, .skill-group'
+  );
+  if (scrollCards.length > 0) {
+    scrollCards.forEach((card) => card.classList.add('card-animate'));
+    createCardRevealObserver(scrollCards, () => window.innerWidth < 768);
+  }
+
+  // =========================================================================
+  // 7. Focus-Trapped Lightbox Modal (Index & Gallery)
   // =========================================================================
   const lightbox = document.getElementById('lightbox');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxMedia = document.getElementById('lightbox-media');
   const lightboxClose = document.getElementById('lightbox-close');
+  let lastFocusedTrigger = null;
 
-  function openLightboxImage(src, title) {
+  function getLightboxFocusable() {
+    if (!lightbox) return [];
+    return Array.from(
+      lightbox.querySelectorAll('button:not([disabled]), [href], video[controls], [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function openLightboxImage(src, title, triggerEl = null) {
     if (!lightbox || !lightboxMedia || !lightboxTitle) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
     lightboxTitle.textContent = title || 'Preview';
     lightboxMedia.innerHTML = '';
     const img = document.createElement('img');
@@ -431,10 +562,12 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxMedia.appendChild(img);
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (lightboxClose) lightboxClose.focus();
   }
 
-  function openLightboxVideo(src, title) {
+  function openLightboxVideo(src, title, triggerEl = null) {
     if (!lightbox || !lightboxMedia || !lightboxTitle) return;
+    lastFocusedTrigger = triggerEl || document.activeElement;
     lightboxTitle.textContent = title || 'Video Preview';
     lightboxMedia.innerHTML = '';
     const video = document.createElement('video');
@@ -445,13 +578,23 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxMedia.appendChild(video);
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    const activeVideo = lightboxMedia ? lightboxMedia.querySelector('video') : null;
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute('src');
+    }
     lightbox.classList.remove('open');
     if (lightboxMedia) lightboxMedia.innerHTML = '';
     document.body.style.overflow = '';
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+    lastFocusedTrigger = null;
   }
 
   if (lightbox && lightboxClose) {
@@ -459,9 +602,26 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
         closeLightbox();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = getLightboxFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
   }
@@ -471,8 +631,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const imgSrc = trigger.getAttribute('data-lightbox-src');
       const vidSrc = trigger.getAttribute('data-lightbox-video');
       const title = trigger.getAttribute('data-lightbox-title') || 'Preview';
-      if (vidSrc) openLightboxVideo(vidSrc, title);
-      else if (imgSrc) openLightboxImage(imgSrc, title);
+      if (vidSrc) openLightboxVideo(vidSrc, title, trigger);
+      else if (imgSrc) openLightboxImage(imgSrc, title, trigger);
     });
   });
+
+  // Expose helper for gallery.js to record opener focus
+  window.__setLightboxTrigger = (el) => {
+    lastFocusedTrigger = el;
+  };
 });
