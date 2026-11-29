@@ -304,31 +304,57 @@ document.addEventListener('DOMContentLoaded', () => {
         seriesHeader.appendChild(rule);
         seriesHeader.appendChild(sCount);
 
-        const grid = document.createElement('div');
-        grid.className = 'gallery-structured-grid';
-        seriesItems.forEach((item) => {
-          const globalIndex = filteredItems.indexOf(item);
-          grid.appendChild(createGalleryCard(item, globalIndex));
-        });
+        const grid = buildMasonryGrid(seriesItems);
 
         groupEl.appendChild(seriesHeader);
         groupEl.appendChild(grid);
         section.appendChild(groupEl);
       });
     } else {
-      const grid = document.createElement('div');
-      grid.className = 'gallery-structured-grid';
-      items.forEach((item) => {
-        const globalIndex = filteredItems.indexOf(item);
-        grid.appendChild(createGalleryCard(item, globalIndex));
-      });
+      const grid = buildMasonryGrid(items);
       section.appendChild(grid);
     }
 
     return section;
   }
 
-  function renderGrid() {
+  function getMasonryColCount() {
+    const w = window.innerWidth;
+    if (w <= 480) return 1;
+    if (w <= 767) return 2;
+    if (w <= 1023) return 3;
+    return 4;
+  }
+
+  function buildMasonryGrid(items) {
+    const grid = document.createElement('div');
+    grid.className = 'gallery-structured-grid';
+    const colCount = getMasonryColCount();
+    const cols = Array.from({ length: colCount }, () => {
+      const col = document.createElement('div');
+      col.className = 'gallery-masonry-col';
+      grid.appendChild(col);
+      return col;
+    });
+
+    items.forEach((item, idx) => {
+      const globalIndex = filteredItems.indexOf(item);
+      cols[idx % colCount].appendChild(createGalleryCard(item, globalIndex));
+    });
+
+    return grid;
+  }
+
+  let lastColCount = getMasonryColCount();
+  window.addEventListener('resize', () => {
+    const nextCols = getMasonryColCount();
+    if (nextCols !== lastColCount) {
+      lastColCount = nextCols;
+      renderGrid(false);
+    }
+  });
+
+  function renderGrid(reshuffleAll = true) {
     filteredItems = getFilteredItems();
     archiveContainer.innerHTML = '';
 
@@ -340,15 +366,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     emptyState.hidden = true;
 
-    // When "All" filter is active (without a specific series filter), show a randomized uniform grid
+    // When "All" filter is active (without a specific series filter), show a randomized masonry grid
     if (activeCategory === 'all' && activeSeries === 'all') {
-      filteredItems = shuffleArray(filteredItems);
-      const grid = document.createElement('div');
-      grid.className = 'gallery-structured-grid';
-      filteredItems.forEach((item, index) => {
-        grid.appendChild(createGalleryCard(item, index));
-      });
-      archiveContainer.appendChild(grid);
+      if (reshuffleAll) {
+        filteredItems = shuffleArray(filteredItems);
+      }
+      archiveContainer.appendChild(buildMasonryGrid(filteredItems));
       observeGalleryCards();
       return;
     }
