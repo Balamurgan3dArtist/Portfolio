@@ -168,32 +168,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   let cardObserver = null;
-  let masonryResizeObserver = null;
-
-  function updateCardSpan(card) {
-    const height = card.getBoundingClientRect().height;
-    if (height > 0) {
-      card.style.gridRowEnd = `span ${Math.ceil((height + 20) / 8)}`;
-    }
-  }
 
   function observeGalleryCards() {
     if (cardObserver) cardObserver.disconnect();
-    if (masonryResizeObserver) masonryResizeObserver.disconnect();
-
     const cards = archiveContainer.querySelectorAll('.gallery-card.card-reveal');
 
-    if ('ResizeObserver' in window) {
-      masonryResizeObserver = new ResizeObserver((entries) => {
-        entries.forEach((entry) => updateCardSpan(entry.target));
-      });
-      cards.forEach((c) => masonryResizeObserver.observe(c));
-    } else {
-      cards.forEach((c) => updateCardSpan(c));
-    }
-
     if (typeof window.__createCardRevealObserver === 'function') {
-      cardObserver = window.__createCardRevealObserver(cards, () => window.innerWidth <= 390);
+      cardObserver = window.__createCardRevealObserver(cards, () => window.innerWidth <= 480);
     } else {
       cards.forEach((c) => c.classList.add('is-visible'));
     }
